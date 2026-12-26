@@ -1,0 +1,91 @@
+<app-header></app-header>
+<div class="pagina d-flex">
+  <app-sidebar class="lateral container-mt-fluid"></app-sidebar>
+  <main class="cuerpo flex-grow-1">
+    <div class="container py-4">
+      <div class="d-flex flex-wrap gap-3 justify-content-between align-items-center mb-4">
+        <div>
+          <div class="text-muted small mb-1">{{ 'PAYMENTS.TITLE' | translate }}</div>
+          <h2 class="text-success mb-0">{{ 'PAYMENT_DETAIL.TITLE' | translate }}<span *ngIf="idPago !== null"> #{{ idPago }}</span></h2>
+        </div>
+        <div class="d-flex flex-wrap align-items-start gap-2">
+          <app-comprobante-pago-button *ngIf="!loading && pago" [pagoId]="idPago" [tipo]="tipoPrestamo"></app-comprobante-pago-button>
+          <a class="btn btn-outline-success" [routerLink]="['/pagos']" [queryParams]="consultaLista">
+            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>{{ 'PAYMENT_DETAIL.BACK' | translate }}
+          </a>
+        </div>
+      </div>
+
+      <div *ngIf="loading" class="text-center py-5" role="status" aria-live="polite">
+        <div class="spinner-border text-success mb-2" aria-hidden="true"></div>
+        <div>{{ 'PAYMENT_DETAIL.LOADING' | translate }}</div>
+      </div>
+      <div *ngIf="error" class="alert alert-danger d-flex flex-wrap gap-3 justify-content-between align-items-center" role="alert">
+        <span>{{ error }}</span>
+        <button *ngIf="!noEncontrado" type="button" class="btn btn-outline-danger" (click)="reintentar()">{{ 'SEARCH.RETRY' | translate }}</button>
+      </div>
+
+      <ng-container *ngIf="!loading && pago as detalle">
+        <section class="card border-0 shadow-sm mb-4" aria-labelledby="datos-pago">
+          <div class="card-header bg-success text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
+            <h3 id="datos-pago" class="h5 mb-0">{{ 'PAYMENT_DETAIL.PAYMENT_INFO' | translate }}</h3>
+            <span class="badge bg-light text-success">{{ (tipoPrestamo === 'vehiculos' ? 'SEARCH.VEHICLES' : 'SEARCH.MACHINES') | translate }}</span>
+          </div>
+          <div class="card-body p-4">
+            <div class="text-muted mb-1">{{ 'PAYMENTS.AMOUNT' | translate }}</div>
+            <div class="importe text-success fw-bold mb-4">{{ formatMoney(detalle.montoPagado) }}</div>
+            <dl class="row gy-3 mb-0">
+              <div class="col-sm-6 col-lg-3">
+                <dt>{{ 'PAYMENT_DETAIL.PAYMENT_NUMBER' | translate }}</dt><dd>#{{ idPago }}</dd>
+              </div>
+              <div class="col-sm-6 col-lg-3">
+                <dt>{{ 'PAYMENT_DETAIL.DATE_TIME' | translate }}</dt><dd>{{ formatDate(detalle.fechaPago) }}</dd>
+              </div>
+              <div class="col-sm-6 col-lg-3">
+                <dt>{{ 'PAYMENTS.PAYMENT_TYPE' | translate }}</dt><dd>{{ detalle.tipoPago ? ('PAYMENT_TYPES.' + detalle.tipoPago | translate) : '—' }}</dd>
+              </div>
+              <div class="col-sm-6 col-lg-3">
+                <dt>{{ 'PAYMENTS.PAYMENT_METHOD' | translate }}</dt><dd>{{ detalle.metodoPago ? ('PAYMENT_METHODS.' + detalle.metodoPago | translate) : '—' }}</dd>
+              </div>
+            </dl>
+            <hr>
+            <h4 class="h6 text-muted">{{ 'PAYMENT_DETAIL.NOTES' | translate }}</h4>
+            <p class="observaciones mb-0">{{ detalle.observaciones?.trim() || ('PAYMENT_DETAIL.NO_NOTES' | translate) }}</p>
+          </div>
+        </section>
+
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <section class="card border-0 shadow-sm h-100" aria-labelledby="cliente-pago">
+              <div class="card-body p-4">
+                <h3 id="cliente-pago" class="h5 text-success mb-4">{{ 'PAYMENT_DETAIL.CLIENT_INFO' | translate }}</h3>
+                <dl class="mb-0">
+                  <dt>{{ 'LOAN_VIEW.NAME' | translate }}</dt><dd>{{ cliente ? cliente.nombres + ' ' + cliente.apellidos : '—' }}</dd>
+                  <dt>{{ 'LOAN_VIEW.DOCUMENT' | translate }}</dt><dd>{{ cliente?.numeroDocumento || '—' }}</dd>
+                  <dt>{{ 'LOAN_VIEW.PHONE' | translate }}</dt><dd>{{ cliente?.telefono || '—' }}</dd>
+                  <dt>{{ 'LOAN_VIEW.EMAIL' | translate }}</dt><dd>{{ cliente?.email || '—' }}</dd>
+                </dl>
+              </div>
+            </section>
+          </div>
+          <div class="col-lg-6">
+            <section class="card border-0 shadow-sm h-100" aria-labelledby="prestamo-pago">
+              <div class="card-body p-4">
+                <h3 id="prestamo-pago" class="h5 text-success mb-4">{{ 'PAYMENT_DETAIL.RELATED_LOAN' | translate }}</h3>
+                <dl>
+                  <dt>{{ 'LOANS.NUMBER' | translate }}</dt><dd>#{{ idPrestamo }}</dd>
+                  <dt>{{ 'PAYMENT_DETAIL.GUARANTEE' | translate }}</dt><dd>{{ garantia }}</dd>
+                  <dt>{{ 'LOAN_CREATE.LOAN_AMOUNT' | translate }}</dt><dd>{{ prestamo ? formatMoney(prestamo.montoPrestamo) : '—' }}</dd>
+                  <dt>{{ 'PAYMENT_DETAIL.CURRENT_LOAN_STATUS' | translate }}</dt><dd>{{ prestamo?.estadoPrestamo ? ('LOAN_STATUS.' + prestamo?.estadoPrestamo | translate) : '—' }}</dd>
+                </dl>
+                <a class="btn btn-success" [routerLink]="enlacePrestamo" data-testid="ver-prestamo">
+                  <i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>{{ 'PAYMENT_DETAIL.VIEW_LOAN' | translate }}
+                </a>
+              </div>
+            </section>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </main>
+</div>

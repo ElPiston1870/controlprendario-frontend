@@ -1,0 +1,44 @@
+.navbar > .header-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(420px, 50%) minmax(0, 1fr);
+  align-items: center;
+}
+
+.header-brand {
+  min-width: 0;
+}
+
+.header-brand a {
+  min-width: 0;
+}
+
+.header-brand img {
+  max-width: 100%;
+  height: auto;
+  max-height: 45px;
+}
+
+.header-search {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.header-search .search {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+
+.header-search input {
+  width: 100%;
+  max-width: none;
+}
+
+.header-search .dropdown-menu {
+  width: min(420px, calc(100vw - 24px));
+  max-height: 60vh;
+  overflow-y: auto;
+  left: 50%;
+  transform: translateX(-50%);
+}

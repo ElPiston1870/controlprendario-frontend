@@ -5,6 +5,7 @@ import { Maquina, Prestamo, PrestamoMaquinaResponse, PrestamoConResumen } from '
 import { PagoService } from '../../pagos/services/pago.service';
 import { PrestamoMaquina } from '../models/prestamomaquina.interface';
 import { environment } from '../../core/enviroment';
+import { FiltrosConsulta, Pagina, parametrosPagina } from '../../core/models/pagina';
 import { LoggerService } from '../../core/services/logger.service';
 
 @Injectable({
@@ -119,25 +120,15 @@ import { LoggerService } from '../../core/services/logger.service';
       return throwError(() => errorMessage);
   }
 
-  buscarPrestamos(tableName: string,termino: string, numeroDocumento: string): Observable<any[]> {
-    let params = new HttpParams();
-    if (tableName === 'vehiculo'){
-      if (termino) {
-        params = params.set('termino', termino);
-      }
-      if (numeroDocumento) {
-        params = params.set('numeroDocumento', numeroDocumento);
-      }
-      return this.http.get<Prestamo[]>(`${this.apiUrl}/buscar`, { params });
-    }else{
-      if (termino) {
-        params = params.set('termino', termino);
-      }
-      if (numeroDocumento) {
-        params = params.set('numeroDocumento', numeroDocumento);
-      }
-      return this.http.get<PrestamoMaquina[]>(`${this.apiUrl}/maquina/buscar`, { params });
-    }
+  obtenerPagina(tableName: string, page: number, size: number, filtros: FiltrosConsulta = {}): Observable<Pagina<Prestamo | Maquina>> {
+    const tabla = tableName === 'vehiculo' || tableName === 'vehiculos' ? 'vehiculos' : 'maquinas';
+    return this.http.get<Pagina<Prestamo | Maquina>>(`${this.apiUrl}/${tabla}/pagina`, {
+      params: parametrosPagina(page, size, filtros)
+    });
+  }
+
+  buscarPrestamos(tableName: string, termino: string, numeroDocumento: string): Observable<(Prestamo | Maquina)[]> {
+    return this.obtenerPagina(tableName, 0, 10, { termino, numeroDocumento }).pipe(map(pagina => pagina.content));
   }
 
   getPrestamosConResumen(tableName: string): Observable<PrestamoConResumen[]> {

@@ -1,3 +1,4 @@
+import { PaginacionComponent } from '../../../core/components/paginacion/paginacion.component';
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { RouterModule, Router } from '@angular/router';
@@ -11,48 +12,32 @@ import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { LoggerService } from '../../../core/services/logger.service';
 
+import { ListadoPaginado } from '../../../core/models/listado-paginado';
+import { FiltrosConsulta } from '../../../core/models/pagina';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 @Component({
   selector: 'app-cliente-lista',
   standalone: true,
-  imports: [FormsModule, CommonModule, RouterModule, HeaderComponent, SidebarComponent, ClienteFormComponent, ClienteEditarComponent, TranslateModule],
+  imports: [PaginacionComponent, FormsModule, CommonModule, RouterModule, HeaderComponent, SidebarComponent, ClienteFormComponent, ClienteEditarComponent, TranslateModule],
   templateUrl: './cliente-lista.component.html',
   styleUrl: './cliente-lista.component.css'
 })
-export class ClienteListaComponent implements OnInit {
+export class ClienteListaComponent extends ListadoPaginado<Cliente> implements OnInit {
   private clienteService = inject(ClienteService);
   private router = inject(Router);
   private translateService = inject(TranslateService);
   private logger = inject(LoggerService);
-
-  clientes: Cliente[] = [];
   selectedClienteId?: number;
-  nombreBusqueda: string = '';
-  documentoBusqueda: string = '';
+  nombreBusqueda = '';
+  documentoBusqueda = '';
+  get clientesAPaginar(): Cliente[] { return this.filas; }
 
-  currentPage: number = 1;
-  pageSize: number = 5;
-  totalItems: number = 0;
-  clientesAPaginar: Cliente[] = [];
-  protected Math = Math;
+  ngOnInit(): void { this.cargarPagina(); }
+  actualizarLista(): void { this.cargarPagina(); }
+  cargarClientes(): void { this.cargarPagina(); }
 
-  ngOnInit(): void {
-    this.cargarClientes();
-  }
-
-  actualizarLista() {
-    this.cargarClientes();
-  }
-
-  cargarClientes(): void {
-    this.clienteService.obtenerClientes().subscribe({
-      next: (data) => {
-        this.clientes = data;
-        this.totalItems = this.clientes.length;
-        this.currentPage = 1; 
-        this.updatePaginatedItems();
-      },
-      error: (error) => this.logger.error('Error al cargar clientes', error)
-    });
+  protected override consultar(page: number, size: number, filtros: FiltrosConsulta) {
+    return this.clienteService.obtenerPagina(page, size, filtros);
   }
 
   editarCliente(id: number): void {
@@ -83,75 +68,13 @@ export class ClienteListaComponent implements OnInit {
     this.selectedClienteId = id;
   }
 
-  buscarClientes(): void {
-    if (!this.nombreBusqueda && !this.documentoBusqueda) {
-      this.cargarClientes();
-      return;
-    }
-
-    this.clienteService.buscarClientes(this.nombreBusqueda, this.documentoBusqueda)
-      .subscribe({
-        next: (data) => {
-          this.clientes = data;
-        },
-        error: (error) => this.logger.error('Error en la búsqueda', error)
-      });
+  buscarClientes(dinamica = false): void {
+    this.cargarPagina({ nombre: this.nombreBusqueda, numeroDocumento: this.documentoBusqueda }, true, dinamica ? 300 : 0);
   }
 
   limpiarBusqueda(): void {
     this.nombreBusqueda = '';
     this.documentoBusqueda = '';
-    this.cargarClientes();
-  }
-
-  private updatePaginatedItems() {
-    const startIndex = (this.currentPage - 1) * this.pageSize;
-    const endIndex = startIndex + this.pageSize;
-    this.clientesAPaginar = this.clientes.slice(startIndex, endIndex);
-  }
-
-  onPageChange(page: number) {
-    this.currentPage = page;
-    this.updatePaginatedItems();
-  }
-
-  get totalPages(): number {
-    return Math.ceil(this.totalItems / this.pageSize);
-  }
-
-  get pages(): number[] {
-    const totalPages = this.totalPages;
-    const current = this.currentPage;
-    const maxVisible = 5;
-
-    if (totalPages <= maxVisible) {
-      return Array.from({ length: totalPages }, (_, i) => i + 1);
-    }
-
-    let start = Math.max(current - Math.floor(maxVisible / 2), 1);
-    let end = start + maxVisible - 1;
-
-    if (end > totalPages) {
-      end = totalPages;
-      start = Math.max(end - maxVisible + 1, 1);
-    }
-
-    const pages = [];
-
-    if (start > 1) {
-      pages.push(1);
-      if (start > 2) pages.push(-1);
-    }
-
-    for (let i = start; i <= end; i++) {
-      pages.push(i);
-    }
-
-    if (end < totalPages) {
-      if (end < totalPages - 1) pages.push(-1);
-      pages.push(totalPages);
-    }
-
-    return pages;
+    this.cargarPagina({}, true);
   }
 }

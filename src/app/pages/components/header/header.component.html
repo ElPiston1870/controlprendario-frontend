@@ -1,79 +1,43 @@
-<header class="cabezero">
+﻿<header class="cabezero">
   <nav class="navbar border-bottom">
-    <div class="container-fluid">
-      <div class="d-flex align-items-center">
-        <div class="list-icon me-3" (click)="toggleSidebar()">
-          <i class="bi bi-list"></i>
-        </div>
-        <div class="logotipe">
-          <a [routerLink]="['/home']">
-            <img src="assets/Img/LOGO-ELPISTON.png"  height="40">
-          </a>
-        </div>
-      </div>   
-      <div class="">
+    <div class="container-fluid header-layout">
+      <div class="d-flex align-items-center header-brand">
+        <button type="button" class="btn list-icon me-3" (click)="toggleSidebar()" aria-label="Menú"><i class="bi bi-list"></i></button>
+        <a [routerLink]="['/home']"><img src="assets/Img/LOGO-ELPISTON.png" height="40" alt="El Pistón"></a>
+      </div>
+      <div class="position-relative header-search" (focusout)="alSalir($event)" (keydown)="navegarResultados($event)">
         <label class="search rounded" for="buscador">
-          <input type="text"
-                 [(ngModel)]="searchTerm"
-                 (input)="onSearchInput()"
-                 (blur)="onBlur()"
-                 placeholder="{{ 'HEADER.SEARCH_PLACEHOLDER' | translate }}"
-                 class="rounded ms-3"
-                 id="buscador"
-                 name="buscador">
-          <i class="bi bi-search text-secondary"></i>
+          <span class="visually-hidden">{{ 'SEARCH.LOAN_PLACEHOLDER' | translate }}</span>
+          <input type="search" [(ngModel)]="searchTerm" (input)="onSearchInput()"
+            (focus)="onSearchInput()" [placeholder]="'SEARCH.LOAN_PLACEHOLDER' | translate"
+            class="form-control" id="buscador" name="buscador" autocomplete="off"
+            [attr.aria-expanded]="showResults" aria-controls="resultados-globales" aria-autocomplete="list">
         </label>
-        
-        <!-- Dropdown de resultados -->
-        <div class="dropdown-menu border border-3 border-secondary p-2 rounded" [class.show]="showResults" style="width: 340px; overflow-y: auto;">
-          
-          <h5 class="text-success">Prestamos Encontrados</h5>
-          <small class="fst-italic text-success" style="font-size: small;">Vehículos</small>
-          <div class="fst-italic text-info" style="font-size: small;"
-           *ngIf="searchResults.length === 0">
-            No hay prestamos con ese nombre o numero de documento.
+        <div id="resultados-globales" class="dropdown-menu border p-2 rounded shadow" [class.show]="showResults">
+          <div role="status" aria-live="polite">
+            <span *ngIf="searching" class="text-success">{{ 'SEARCH.LOADING' | translate }}</span>
+            <span *ngIf="searchError" class="text-danger">{{ 'SEARCH.ERROR' | translate }}</span>
+            <span *ngIf="!searching && !searchError && !searchResults.length && !searchResultsMaquinas.length" class="text-muted">{{ 'SEARCH.EMPTY' | translate }}</span>
           </div>
-          <hr *ngIf="searchResults.length === 0" class="m-0 p-0"/>
-          <button class="dropdown-item "
-                  *ngFor="let prestamo of searchResults"
-                  (click)="selectPrestamo(prestamo); "
-                  type="button">
-                  <div>{{prestamo.cliente?.nombres}} {{prestamo.cliente?.apellidos}}</div>
-                  <small>{{ 'PAYMENT_CREATE.LOAN_NUMBER' | translate }} #{{prestamo.idPrestamo}} - {{prestamo.vehiculo.marca}} - {{prestamo.vehiculo.linea}}
-                                        <span class="badge" 
-                                                  [ngClass]="{
-                                                    'bg-success': prestamo.estadoPrestamo === 'ACTIVO',
-                                                    'bg-danger': prestamo.estadoPrestamo === 'VENCIDO',
-                                                    'bg-info': prestamo.estadoPrestamo === 'PAGADO',
-                                                    'bg-danger bg-opacity-50': prestamo.estadoPrestamo === 'PENDIENTE'
-                                                  }">
-                                                {{ 'LOAN_STATUS.' + prestamo.estadoPrestamo | translate }}
-                                        </span></small>
-              
-          </button>
-          
-          <small class="fst-italic text-success" style="font-size: small;">Máquinas</small>
-          <hr class="m-0 p-0"/>
-          <div class="fst-italic text-info" style="font-size: small;"
-           *ngIf="searchResultsMaquinas.length === 0">
-            No hay prestamos con ese nombre o numero de documento.
-          </div>
-          <button class="dropdown-item "
-                  *ngFor="let prestamo of searchResultsMaquinas"
-                  (click)="selectPrestamoMaquina(prestamo); "
-                  type="button">
-                  <div>{{prestamo.cliente?.nombres}} {{prestamo.cliente?.apellidos}}</div>
-                  <small>{{ 'PAYMENT_CREATE.LOAN_NUMBER' | translate }} #{{prestamo.idPrestamoMaquina}} - {{prestamo.tipoMaquina}} - {{prestamo.marcaMaquina}}
-                                        <span class="badge" 
-                                                  [ngClass]="{
-                                                    'bg-success': prestamo.estadoPrestamo === 'ACTIVO',
-                                                    'bg-danger': prestamo.estadoPrestamo === 'VENCIDO',
-                                                    'bg-info': prestamo.estadoPrestamo === 'PAGADO'
-                                                  }">
-                                                {{ 'LOAN_STATUS.' + prestamo.estadoPrestamo | translate }}
-                                        </span>
-                  </small>                  
-          </button>
+          <ng-container *ngIf="!searching && !searchError">
+            <h6 *ngIf="searchResults.length" class="text-success mt-2">{{ 'SEARCH.VEHICLES' | translate }}</h6>
+            <button class="dropdown-item resultado-prestamo text-wrap rounded" *ngFor="let prestamo of searchResults"
+              (click)="selectPrestamo(prestamo)" type="button">
+              <div>{{ prestamo.cliente?.nombres }} {{ prestamo.cliente?.apellidos }}</div>
+              <small>#{{ prestamo.idPrestamo }} · {{ prestamo.cliente?.numeroDocumento }} · {{ prestamo.vehiculo.linea }}</small>
+              <span class="badge ms-1" [ngClass]="prestamo.estadoPrestamo === 'PAGADO' ? 'bg-info' : prestamo.estadoPrestamo === 'ACTIVO' ? 'bg-success' : 'bg-danger'">{{ 'LOAN_STATUS.' + prestamo.estadoPrestamo | translate }}</span>
+              <small class="d-block text-success fw-semibold">{{ 'LOAN_CREATE.LOAN_AMOUNT' | translate }}: {{ prestamo.montoPrestamo | currency:'COP':'code':'1.2-2' }}</small>
+            </button>
+            <h6 *ngIf="searchResultsMaquinas.length" class="text-success mt-2">{{ 'SEARCH.MACHINES' | translate }}</h6>
+            <button class="dropdown-item resultado-prestamo text-wrap rounded" *ngFor="let prestamo of searchResultsMaquinas"
+              (click)="selectPrestamoMaquina(prestamo)" type="button">
+              <div>{{ prestamo.cliente?.nombres }} {{ prestamo.cliente?.apellidos }}</div>
+              <small>#{{ prestamo.idPrestamoMaquina }} · {{ prestamo.cliente?.numeroDocumento }} · {{ prestamo.tipoMaquina }} {{ prestamo.marcaMaquina }}</small>
+              <span class="badge ms-1" [ngClass]="prestamo.estadoPrestamo === 'PAGADO' ? 'bg-info' : prestamo.estadoPrestamo === 'ACTIVO' ? 'bg-success' : 'bg-danger'">{{ 'LOAN_STATUS.' + prestamo.estadoPrestamo | translate }}</span>
+              <small class="d-block text-success fw-semibold">{{ 'LOAN_CREATE.LOAN_AMOUNT' | translate }}: {{ prestamo.montoPrestamo | currency:'COP':'code':'1.2-2' }}</small>
+            </button>
+            <small *ngIf="searchResults.length === 10 || searchResultsMaquinas.length === 10" class="d-block text-muted mt-2">{{ 'SEARCH.LIMIT' | translate }}</small>
+          </ng-container>
         </div>
       </div>
     </div>

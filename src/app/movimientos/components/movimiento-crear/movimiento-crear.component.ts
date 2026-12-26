@@ -1,3 +1,4 @@
+import { NumeroAgrupadoDirective } from '../../../core/directives/numero-agrupado.directive';
 import { Component, inject } from '@angular/core';
 import { HeaderComponent } from "../../../pages/components/header/header.component";
 import { SidebarComponent } from "../../../pages/components/sidebar/sidebar.component";
@@ -10,7 +11,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 @Component({
   selector: 'app-movimiento-crear',
   standalone: true,
-  imports: [
+  imports: [NumeroAgrupadoDirective,
     CommonModule,
     ReactiveFormsModule,
     HeaderComponent,

@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { FiltrosConsulta, Pagina, parametrosPagina } from '../../core/models/pagina';
 import { environment } from '../../core/enviroment';
 
 export interface Movimiento {
@@ -43,5 +44,10 @@ export class MovimientoService {
 
   obtenerBalance(): Observable<Balance> {
     return this.http.get<Balance>(`${this.apiUrl}/balance`, this.httpOptions);
+  }
+  obtenerPagina(page: number, size: number, filtros: FiltrosConsulta = {}): Observable<Pagina<Movimiento>> {
+    return this.http.get<Pagina<Movimiento>>(`${this.apiUrl}/pagina`, {
+      params: parametrosPagina(page, size, filtros)
+    });
   }
 }

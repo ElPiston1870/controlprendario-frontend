@@ -1,4 +1,6 @@
-import { Component, inject, OnInit, ViewChild } from '@angular/core';
+import { NumeroAgrupadoDirective } from '../../../core/directives/numero-agrupado.directive';
+import { tap } from 'rxjs';
+import { Component, DestroyRef, inject, OnInit, ViewChild } from '@angular/core';
 import { ClienteFormComponent } from '../../../clientes/components/cliente-form/cliente-form.component';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -8,13 +10,14 @@ import { ClienteService } from '../../../clientes/services/cliente.service';
 import { HeaderComponent } from "../../../pages/components/header/header.component";
 import { SidebarComponent } from "../../../pages/components/sidebar/sidebar.component";
 import { Cliente } from '../../../clientes/models/cliente.interface';
-import { debounceTime, distinctUntilChanged, of, switchMap } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { busquedaDinamica } from '../../../core/search/busqueda-dinamica';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-prestamos-crear',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, ClienteFormComponent, HeaderComponent, SidebarComponent, TranslateModule],
+  imports: [NumeroAgrupadoDirective, CommonModule, ReactiveFormsModule, ClienteFormComponent, HeaderComponent, SidebarComponent, TranslateModule],
   templateUrl: './prestamos-crear.component.html',
   styleUrl: './prestamos-crear.component.css'
 })
@@ -38,6 +41,8 @@ export class PrestamosCrearComponent implements OnInit{
   buscadorControl = this.fb.control('');
   mostrarResultados = false;
   buscando = false;
+  errorBusqueda = false;
+  private fin = inject(DestroyRef);
 
   @ViewChild(ClienteFormComponent) clienteForm!: ClienteFormComponent;
       
@@ -56,32 +61,18 @@ export class PrestamosCrearComponent implements OnInit{
     ).sort((a, b) => b - a);
   }
    
-  private setupBuscadorClientes() {
-    this.buscadorControl.valueChanges.pipe(
-      debounceTime(300),
-      distinctUntilChanged(),
-      switchMap(termino => {
-        if (!termino || termino.length < 2) {
-          this.mostrarResultados = false;
-          return of([]);
-        }
-        this.buscando = true;
-        return this.clienteService.buscarClientes(termino, termino);
-      })
-    ).subscribe({
-      next: (clientes) => {
-        this.clientesEncontrados = clientes;
-        this.mostrarResultados = true;
-        this.buscando = false;
-      },
-      error: (error) => {
-        console.error('Error en la búsqueda:', error);
-        this.translateService.get('LOAN_CREATE.CLIENT_SEARCH_ERROR').subscribe((res: string) => {
-          this.error = res;
-        });
-        this.buscando = false;
-      }
-    });
+  private setupBuscadorClientes(): void {
+    busquedaDinamica(this.buscadorControl.valueChanges.pipe(tap(() => {
+      this.clienteSeleccionado = null;
+      this.loanForm.patchValue({ idCliente: '' }, { emitEvent: false });
+    })),
+      termino => this.clienteService.buscarClientes(termino, termino))
+      .pipe(takeUntilDestroyed(this.fin)).subscribe(estado => {
+        this.clientesEncontrados = estado.resultados;
+        this.buscando = estado.buscando;
+        this.errorBusqueda = estado.error;
+        this.mostrarResultados = estado.termino.length >= 2 && !estado.buscando && !estado.error;
+      });
   }
 
   onClienteCreado(cliente: Cliente) {
@@ -90,6 +81,7 @@ export class PrestamosCrearComponent implements OnInit{
   }
 
   seleccionarCliente(cliente: Cliente) {
+    this.buscadorControl.setValue('');
     this.clienteSeleccionado = cliente;
     this.loanForm.patchValue({
       idCliente: cliente.idCliente

@@ -1,5 +1,7 @@
+import { NumeroAgrupadoDirective } from '../../../core/directives/numero-agrupado.directive';
+import { tap } from 'rxjs';
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PrestamoService } from '../../services/prestamo.service';
@@ -7,14 +9,15 @@ import { ClienteService } from '../../../clientes/services/cliente.service';
 import { SidebarComponent } from "../../../pages/components/sidebar/sidebar.component";
 import { HeaderComponent } from "../../../pages/components/header/header.component";
 import { Cliente } from '../../../clientes/models/cliente.interface';
-import { debounceTime, distinctUntilChanged, of, switchMap } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { busquedaDinamica } from '../../../core/search/busqueda-dinamica';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 
 @Component({
   selector: 'app-prestamosMaquina-editar',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, SidebarComponent, HeaderComponent, TranslateModule],
+  imports: [NumeroAgrupadoDirective, CommonModule, ReactiveFormsModule, SidebarComponent, HeaderComponent, TranslateModule],
   templateUrl: './prestamos-editar.component.html',
   styleUrl: './prestamos-editar.component.css'
 })
@@ -40,6 +43,8 @@ export class PrestamosMaquinaEditarComponent implements OnInit{
   buscadorControl = this.fb.control('');
   mostrarResultados = false;
   buscando = false;
+  errorBusqueda = false;
+  private fin = inject(DestroyRef);
 
   ngOnInit() {
     this.initializeForms();
@@ -57,30 +62,18 @@ export class PrestamosMaquinaEditarComponent implements OnInit{
     ).sort((a, b) => b - a);
   }
 
-  private setupBuscadorClientes() {
-    this.buscadorControl.valueChanges.pipe(
-      debounceTime(300),
-      distinctUntilChanged(),
-      switchMap(termino => {
-        if (!termino || termino.length < 2) {
-          this.mostrarResultados = false;
-          return of([]);
-        }
-        this.buscando = true;
-        return this.clienteService.buscarClientes(termino, termino);
-      })
-    ).subscribe({
-      next: (clientes) => {
-        this.clientesEncontrados = clientes;
-        this.mostrarResultados = true;
-        this.buscando = false;
-      },
-      error: (error) => {
-        console.error('Error en la búsqueda:', error);
-        this.error = 'Error al buscar clientes';
-        this.buscando = false;
-      }
-    });
+  private setupBuscadorClientes(): void {
+    busquedaDinamica(this.buscadorControl.valueChanges.pipe(tap(() => {
+      this.clienteSeleccionado = null;
+      this.loanForm.patchValue({ idCliente: '' }, { emitEvent: false });
+    })),
+      termino => this.clienteService.buscarClientes(termino, termino))
+      .pipe(takeUntilDestroyed(this.fin)).subscribe(estado => {
+        this.clientesEncontrados = estado.resultados;
+        this.buscando = estado.buscando;
+        this.errorBusqueda = estado.error;
+        this.mostrarResultados = estado.termino.length >= 2 && !estado.buscando && !estado.error;
+      });
   }
 
   onClienteCreado(cliente: Cliente) {
@@ -89,6 +82,7 @@ export class PrestamosMaquinaEditarComponent implements OnInit{
   }
 
   seleccionarCliente(cliente: Cliente) {
+    this.buscadorControl.setValue('');
     this.clienteSeleccionado = cliente;
     this.loanForm.patchValue({
       idCliente: cliente.idCliente
@@ -125,6 +119,7 @@ export class PrestamosMaquinaEditarComponent implements OnInit{
             observaciones: prestamo.observaciones
           });
 
+          if (prestamo.cliente) this.seleccionarCliente(prestamo.cliente);
           this.loading = false;
         },
         error: (error) => {

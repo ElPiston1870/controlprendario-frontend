@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
+import { FiltrosConsulta, Pagina, parametrosPagina } from '../../core/models/pagina';
 import { Cliente } from '../models/cliente.interface';
 import { environment } from '../../core/enviroment';
 
@@ -38,24 +39,15 @@ export class ClienteService {
     eliminarCliente(id: number): Observable<void> {
         return this.http.delete<void>(`${this.apiUrl}/${id}`);
     }
-    buscarClientes(nombre: string = '', numeroDocumento: string = ''): Observable<Cliente[]> {
-      let params = new HttpParams();
-      
-      // Si el mismo término se usa para nombre y número de documento
-      if (nombre && nombre === numeroDocumento) {
-          params = params.set('termino', nombre);
-          return this.http.get<Cliente[]>(`${this.apiUrl}/buscar`, { params });
-      }
+    obtenerPagina(page: number, size: number, filtros: FiltrosConsulta = {}): Observable<Pagina<Cliente>> {
+      return this.http.get<Pagina<Cliente>>(`${this.apiUrl}/pagina`, {
+        params: parametrosPagina(page, size, filtros)
+      });
+    }
 
-      // Si se proporcionan términos diferentes
-      if (nombre.trim()) {
-          params = params.set('nombre', nombre);
-      }
-      if (numeroDocumento.trim()) {
-          params = params.set('numeroDocumento', numeroDocumento);
-      }
-      
-      return this.http.get<Cliente[]>(`${this.apiUrl}/buscar`, { params });
-  }
-      
+    buscarClientes(nombre = '', numeroDocumento = ''): Observable<Cliente[]> {
+      const filtros = nombre.trim() === numeroDocumento.trim()
+        ? { termino: nombre } : { nombre, numeroDocumento };
+      return this.obtenerPagina(0, 10, filtros).pipe(map(pagina => pagina.content));
+    }
 }

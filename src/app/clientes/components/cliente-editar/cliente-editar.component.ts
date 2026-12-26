@@ -1,21 +1,25 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { NumeroAgrupadoDirective } from '../../../core/directives/numero-agrupado.directive';
+import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { ClienteService } from '../../services/cliente.service';
 import { inject } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { Cliente } from '../../models/cliente.interface';
 
 @Component({
   selector: 'app-cliente-editar',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterModule, TranslateModule],
+  imports: [NumeroAgrupadoDirective, CommonModule, ReactiveFormsModule, RouterModule, TranslateModule],
   templateUrl: './cliente-editar.component.html',
   styleUrl: './cliente-editar.component.css'
 })
-export class ClienteEditarComponent implements OnInit {
+export class ClienteEditarComponent implements OnChanges {
   @Input() clienteId?: number;  
   @Input() modalId : string = '';
+  @Input() cliente?: Cliente;
+  @Output() clienteActualizado = new EventEmitter<Cliente>();
 
   private fb = inject(FormBuilder);
   private clienteService = inject(ClienteService);
@@ -33,9 +37,11 @@ export class ClienteEditarComponent implements OnInit {
     email: ['', Validators.email]
   });
 
-  ngOnInit() {
-    // Segun el ID, cargamos los datos del cliente
-    if (this.clienteId) {
+  ngOnChanges() {
+    // La página ya contiene estos datos: no hacer una petición adicional por cada fila.
+    if (this.cliente) {
+      this.clienteEditar.patchValue(this.cliente);
+    } else if (this.clienteId) {
       this.cargarCliente(this.clienteId);
     }
   }
@@ -72,7 +78,8 @@ export class ClienteEditarComponent implements OnInit {
           this.translateService.get('CLIENT_EDIT.SUCCESS_UPDATE').subscribe((res: string) => {
             console.log(res);
           });
-          window.location.reload();
+          this.cerrarModal();
+          this.clienteActualizado.emit(response);
         },
         error: (error) => {
           console.error('Error al actualizar', error);
@@ -85,9 +92,7 @@ export class ClienteEditarComponent implements OnInit {
   }
 
   cerrarModal() {
-    const modal = document.getElementById('staticBackdrop' + this.clienteId);
-    if (modal) {
-      modal.click(); // Esto simulará un clic en el botón de cerrar
-    }
+    document.getElementById(this.modalId)
+      ?.querySelector<HTMLButtonElement>('[data-bs-dismiss="modal"]')?.click();
   }
 }

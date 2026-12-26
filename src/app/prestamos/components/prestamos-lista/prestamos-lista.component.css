@@ -74,3 +74,8 @@ h2{
     padding: 20px 25px;
     font-size: 14px;
 }
+.buscador_tabla { height: auto; min-height: 80px; padding: 12px 16px; gap: 12px; align-items: flex-end !important; }
+.buscador_tabla .filtro { flex: 1 1 150px; min-width: 0; }
+.buscador_tabla input, .buscador_tabla select { width: 100%; margin-right: 0 !important; }
+.buscador_tabla > input { flex: 1 1 200px; width: auto; }
+.buscador_tabla button { flex-shrink: 0; }

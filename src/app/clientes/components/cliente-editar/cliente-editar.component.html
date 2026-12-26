@@ -18,7 +18,7 @@
                     
                     <div class="mb-3">
                         <label class="form-label">{{ 'CLIENT_EDIT.DOCUMENT_NUMBER' | translate }}:</label>
-                        <input type="number" formControlName="numeroDocumento" class="form-control">
+                        <input type="text" appNumeroAgrupado="identificador" [attr.inputmode]="clienteEditar.get('tipoDocumento')?.value === 'PASAPORTE' ? 'text' : 'numeric'" formControlName="numeroDocumento" class="form-control">
                     </div>
                     
                     <div class="mb-3">

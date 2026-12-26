@@ -430,7 +430,56 @@
 
     "REPORT": {
         "GENERATE": "Gerar Documento"
-    }
-
-
-  }
+    },
+  "SEARCH": {
+    "ERROR": "Não foi possível concluir a busca. Tente novamente.",
+    "LOADING": "Buscando…",
+    "EMPTY": "Nenhum resultado encontrado. Tente outro dado.",
+    "MINIMUM": "Digite pelo menos 2 caracteres do nome ou documento.",
+    "LIMIT": "São exibidos até 10 resultados. Digite mais dados para refinar a busca.",
+    "CLIENT_PLACEHOLDER": "Nome completo ou documento",
+    "LOAN_PLACEHOLDER": "Nome, documento, número do empréstimo ou placa",
+    "RANGE": "Exibindo {{first}}–{{last}} de {{total}} resultados",
+    "PAGE_SIZE": "Linhas por página",
+    "PAGINATION": "Paginação de resultados",
+    "PAGE": "Página",
+    "PREVIOUS": "Anterior",
+    "NEXT": "Próxima",
+    "RETRY": "Tentar novamente",
+    "ALL": "Todos",
+    "VEHICLES": "Veículos",
+    "MACHINES": "Máquinas"
+},
+  "PAYMENT_DETAIL": {
+    "TITLE": "Detalhes do pagamento",
+    "PAYMENT_INFO": "Informações do pagamento",
+    "PAYMENT_NUMBER": "Pagamento",
+    "DATE_TIME": "Data e hora",
+    "NOTES": "Observações",
+    "NO_NOTES": "Sem observações.",
+    "CLIENT_INFO": "Cliente",
+    "RELATED_LOAN": "Empréstimo relacionado",
+    "CURRENT_LOAN_STATUS": "Situação atual do empréstimo",
+    "GUARANTEE": "Garantia",
+    "VIEW_PAYMENT": "Ver pagamento",
+    "VIEW_LOAN": "Ver empréstimo",
+    "BACK": "Voltar aos pagamentos",
+    "LOADING": "Carregando informações do pagamento…",
+    "NOT_FOUND": "Este pagamento não foi encontrado. Pode ter sido removido ou o link está incorreto.",
+    "INVALID_ID": "O identificador do pagamento é inválido.",
+    "ERROR_LOADING": "Não foi possível carregar o pagamento. Tente novamente."
+},
+  "PAYMENT_RECEIPT": {
+    "GENERATE": "Gerar comprovante",
+    "GENERATING": "Gerando comprovante…",
+    "ERROR": "Não foi possível gerar o comprovante. Tente novamente.",
+    "NOT_FOUND": "O comprovante deste pagamento não foi encontrado.",
+    "POPUP_BLOCKED": "Permita janelas pop-up para abrir o comprovante e tente novamente."
+},
+  "PAYMENT_CONTEXT": {
+    "LOADING": "Carregando o empréstimo selecionado…",
+    "INVALID_ID": "O identificador do empréstimo é inválido. Selecione um empréstimo para continuar.",
+    "NOT_FOUND": "O empréstimo selecionado não foi encontrado. Você pode buscar outro empréstimo para registrar o pagamento.",
+    "ERROR_LOADING": "Não foi possível carregar o empréstimo selecionado. Tente novamente ou busque-o no formulário."
+}
+}

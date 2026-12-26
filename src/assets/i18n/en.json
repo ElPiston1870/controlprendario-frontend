@@ -402,7 +402,56 @@
 
   "REPORT": {   
     "GENERATE": "Document Generate"
-  }
-
-
+  },
+  "SEARCH": {
+    "ERROR": "The search could not be completed. Please try again.",
+    "LOADING": "Searching…",
+    "EMPTY": "No matches found. Try another search.",
+    "MINIMUM": "Enter at least 2 characters of the name or document number.",
+    "LIMIT": "Up to 10 matches are shown. Add more details to narrow your search.",
+    "CLIENT_PLACEHOLDER": "Full name or document number",
+    "LOAN_PLACEHOLDER": "Name, document, loan number or license plate",
+    "RANGE": "Showing {{first}}–{{last}} of {{total}} results",
+    "PAGE_SIZE": "Rows per page",
+    "PAGINATION": "Result pagination",
+    "PAGE": "Page",
+    "PREVIOUS": "Previous",
+    "NEXT": "Next",
+    "RETRY": "Retry",
+    "ALL": "All",
+    "VEHICLES": "Vehicles",
+    "MACHINES": "Machines"
+},
+  "PAYMENT_DETAIL": {
+    "TITLE": "Payment details",
+    "PAYMENT_INFO": "Payment information",
+    "PAYMENT_NUMBER": "Payment",
+    "DATE_TIME": "Date and time",
+    "NOTES": "Notes",
+    "NO_NOTES": "No notes.",
+    "CLIENT_INFO": "Client",
+    "RELATED_LOAN": "Related loan",
+    "CURRENT_LOAN_STATUS": "Current loan status",
+    "GUARANTEE": "Collateral",
+    "VIEW_PAYMENT": "View payment",
+    "VIEW_LOAN": "View loan",
+    "BACK": "Back to payments",
+    "LOADING": "Loading payment information…",
+    "NOT_FOUND": "This payment was not found. It may have been removed or the link is incorrect.",
+    "INVALID_ID": "The payment identifier is invalid.",
+    "ERROR_LOADING": "The payment could not be loaded. Please try again."
+},
+  "PAYMENT_RECEIPT": {
+    "GENERATE": "Generate receipt",
+    "GENERATING": "Generating receipt…",
+    "ERROR": "The receipt could not be generated. Please try again.",
+    "NOT_FOUND": "The receipt for this payment was not found.",
+    "POPUP_BLOCKED": "Allow pop-up windows to open the receipt and try again."
+},
+  "PAYMENT_CONTEXT": {
+    "LOADING": "Loading the selected loan…",
+    "INVALID_ID": "The loan identifier is invalid. Select a loan to continue.",
+    "NOT_FOUND": "The selected loan was not found. You can search for another loan to register the payment.",
+    "ERROR_LOADING": "The selected loan could not be loaded. Try again or search for it in the form."
+}
 }

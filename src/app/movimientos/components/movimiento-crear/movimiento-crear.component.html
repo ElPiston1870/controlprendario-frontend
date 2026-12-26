@@ -39,7 +39,7 @@
                                 <label class="form-label">{{ 'MOVEMENT_CREATE.AMOUNT' | translate }}</label>
                                 <div class="input-group">
                                     <span class="input-group-text">$</span>
-                                    <input type="number" 
+                                    <input type="text" appNumeroAgrupado inputmode="decimal"
                                            class="form-control" 
                                            formControlName="monto"
                                            [class.is-invalid]="movimientoForm.get('monto')?.invalid && 

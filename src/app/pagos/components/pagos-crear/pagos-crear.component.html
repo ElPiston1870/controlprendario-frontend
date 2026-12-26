@@ -9,6 +9,9 @@
                         <h3 class="mb-0">{{ 'PAYMENT_CREATE.TITLE' | translate }}</h3>
                     </div>
                     <div class="card-body">
+                        <div *ngIf="cargandoPrestamo" class="alert alert-info" role="status" aria-live="polite">
+                            <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>{{ 'PAYMENT_CONTEXT.LOADING' | translate }}
+                        </div>
                         <!-- Alertas -->
                         <div *ngIf="error" class="alert alert-danger alert-dismissible fade show" role="alert">
                             {{ error }}
@@ -25,16 +28,21 @@
                                 <label class="form-label">{{ 'PAYMENT_CREATE.SEARCH_LOAN' | translate }}</label>
                                 <input type="text" 
                                        class="form-control" 
-                                       formControlName="busquedaPrestamo"
-                                       placeholder="{{ 'PAYMENT_CREATE.SEARCH_PLACEHOLDER' | translate }}"
+                                       formControlName="busquedaPrestamo" [readOnly]="cargandoPrestamo || loading" autocomplete="off" [attr.aria-busy]="buscando" (keydown.escape)="prestamosEncontrados = []"
+                                       placeholder="{{ 'SEARCH.LOAN_PLACEHOLDER' | translate }}"
                                        [class.is-invalid]="pagoForm.get('busquedaPrestamo')?.invalid && 
-                                                         pagoForm.get('busquedaPrestamo')?.touched">
+                                                         pagoForm.get('busquedaPrestamo')?.touched"><div class="small mt-1" role="status" aria-live="polite">
+    <span *ngIf="buscando" class="text-success">{{ 'SEARCH.LOADING' | translate }}</span>
+    <span *ngIf="errorBusqueda" class="text-danger">{{ 'SEARCH.ERROR' | translate }}</span>
+    <span *ngIf="busquedaRealizada && !prestamosEncontrados.length && !prestamoSeleccionado" class="text-muted">{{ 'SEARCH.EMPTY' | translate }}</span>
+    <span *ngIf="prestamosEncontrados.length === 10" class="text-muted">{{ 'SEARCH.LIMIT' | translate }}</span>
+    </div>
                                 
                                 <!-- Resultados de búsqueda -->
                                 <div *ngIf="prestamosEncontrados.length > 0" class="search-results">
                                     <div *ngFor="let prestamo of prestamosEncontrados" 
                                          class="border border-3 border-secondary p-2 rounded" 
-                                         (click)="seleccionarPrestamo(prestamo)">
+                                         tabindex="0" role="button" (keydown.enter)="seleccionarPrestamo(prestamo)" (keydown.space)="$event.preventDefault(); seleccionarPrestamo(prestamo)" (click)="seleccionarPrestamo(prestamo)">
                                         <div>{{prestamo.cliente.nombres}} {{prestamo.cliente.apellidos}}</div>
                                         <small>{{ 'PAYMENT_CREATE.LOAN_NUMBER' | translate }} #{{prestamo.idPrestamo}} - {{prestamo.vehiculo.marca}} - {{prestamo.vehiculo.linea}}
                                             <span class="badge" 
@@ -55,7 +63,7 @@
                             <div *ngIf="prestamoSeleccionado" class="col-12">
                                 <div class="card bg-light">
                                     <div class="card-body">
-                                        <h5 class="card-title text-success">{{ 'PAYMENT_CREATE.LOAN_INFO' | translate }}</h5>
+                                        <h5 class="card-title text-success">{{ 'PAYMENT_CREATE.LOAN_INFO' | translate }} #{{ pagoForm.get('idPrestamo')?.value }}</h5>
                                         <div class="row">
                                             <div class="col-md-6">
                                                 <p><strong>{{ 'PAYMENT_CREATE.CLIENT' | translate }}:</strong> {{prestamoSeleccionado.cliente.nombres}} 
@@ -89,7 +97,7 @@
                                 <label class="form-label">{{ 'PAYMENT_CREATE.AMOUNT_TO_PAY' | translate }}</label>
                                 <div class="input-group">
                                     <span class="input-group-text">$</span>
-                                    <input type="number" 
+                                    <input type="text" appNumeroAgrupado inputmode="decimal"
                                            class="form-control" 
                                            formControlName="montoPagado"
                                            [class.is-invalid]="pagoForm.get('montoPagado')?.invalid && 
@@ -142,17 +150,17 @@
                             <div class="col-12 d-flex gap-2 justify-content-end">
                                 <button type="button" 
                                         class="btn btn-outline-secondary" 
-                                        (click)="cancelar()">
+                                        (click)="cancelar()" [disabled]="loading">
                                     {{ 'PAYMENT_CREATE.CANCEL' | translate }}
                                 </button>
                                 <button type="button" 
                                         class="btn btn-outline-success" 
-                                        (click)="limpiarFormulario()">
+                                        (click)="limpiarFormulario()" [disabled]="loading || cargandoPrestamo">
                                     {{ 'PAYMENT_CREATE.CLEAR' | translate }}
                                 </button>
                                 <button type="submit" 
                                         class="btn btn-success" 
-                                        [disabled]="!pagoForm.valid || loading">
+                                        [disabled]="!pagoForm.valid || !prestamoSeleccionado || loading || cargandoPrestamo">
                                     <span *ngIf="loading" class="spinner-border spinner-border-sm me-2" role="status"></span>
                                     {{ 'PAYMENT_CREATE.REGISTER_PAYMENT' | translate }}
                                 </button>

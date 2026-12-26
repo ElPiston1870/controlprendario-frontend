@@ -403,10 +403,56 @@
 
   "REPORT": {
     "GENERATE": "Generar Documento"
-  }
-  
-  
-  
-
-
-  }
+  },
+  "SEARCH": {
+    "ERROR": "No se pudo completar la búsqueda. Inténtalo de nuevo.",
+    "LOADING": "Buscando…",
+    "EMPTY": "No se encontraron coincidencias. Prueba con otro dato.",
+    "MINIMUM": "Escribe al menos 2 caracteres del nombre o documento.",
+    "LIMIT": "Se muestran hasta 10 coincidencias. Escribe más datos para afinar la búsqueda.",
+    "CLIENT_PLACEHOLDER": "Nombre completo o documento",
+    "LOAN_PLACEHOLDER": "Nombre, documento, número de préstamo o placa",
+    "RANGE": "Mostrando {{first}}–{{last}} de {{total}} resultados",
+    "PAGE_SIZE": "Filas por página",
+    "PAGINATION": "Paginación de resultados",
+    "PAGE": "Página",
+    "PREVIOUS": "Anterior",
+    "NEXT": "Siguiente",
+    "RETRY": "Reintentar",
+    "ALL": "Todos",
+    "VEHICLES": "Vehículos",
+    "MACHINES": "Máquinas"
+},
+  "PAYMENT_DETAIL": {
+    "TITLE": "Detalle del pago",
+    "PAYMENT_INFO": "Información del pago",
+    "PAYMENT_NUMBER": "Pago",
+    "DATE_TIME": "Fecha y hora",
+    "NOTES": "Observaciones",
+    "NO_NOTES": "Sin observaciones.",
+    "CLIENT_INFO": "Cliente",
+    "RELATED_LOAN": "Préstamo relacionado",
+    "CURRENT_LOAN_STATUS": "Estado actual del préstamo",
+    "GUARANTEE": "Garantía",
+    "VIEW_PAYMENT": "Ver pago",
+    "VIEW_LOAN": "Ver préstamo",
+    "BACK": "Volver a pagos",
+    "LOADING": "Cargando información del pago…",
+    "NOT_FOUND": "No se encontró este pago. Puede haber sido eliminado o el enlace no es correcto.",
+    "INVALID_ID": "El identificador del pago no es válido.",
+    "ERROR_LOADING": "No se pudo cargar el pago. Inténtalo de nuevo."
+},
+  "PAYMENT_RECEIPT": {
+    "GENERATE": "Generar comprobante",
+    "GENERATING": "Generando comprobante…",
+    "ERROR": "No se pudo generar el comprobante. Inténtalo de nuevo.",
+    "NOT_FOUND": "No se encontró el comprobante de este pago.",
+    "POPUP_BLOCKED": "Permite las ventanas emergentes para abrir el comprobante y vuelve a intentarlo."
+},
+  "PAYMENT_CONTEXT": {
+    "LOADING": "Cargando el préstamo seleccionado…",
+    "INVALID_ID": "El identificador del préstamo no es válido. Selecciona un préstamo para continuar.",
+    "NOT_FOUND": "No se encontró el préstamo seleccionado. Puedes buscar otro préstamo para registrar el pago.",
+    "ERROR_LOADING": "No se pudo cargar el préstamo seleccionado. Inténtalo de nuevo o búscalo en el formulario."
+}
+}

@@ -60,11 +60,17 @@
                                         <input
                                             id="buscadorClientes"
                                             type="text"
-                                            [formControl]="buscadorControl"
+                                            [formControl]="buscadorControl" autocomplete="off" [attr.aria-busy]="buscando" (keydown.escape)="mostrarResultados = false"
                                             class="w-full p-2 border rounded"
                                             placeholder="{{ 'LOAN_CREATE.SEARCH_CLIENT_PLACEHOLDER' | translate }}"
                                             [class.border-red-500]="loanForm.get('idCliente')?.touched && loanForm.get('idCliente')?.invalid"
-                                        >
+                                        ><div class="small mt-1" role="status" aria-live="polite">
+      <span *ngIf="buscando" class="text-success">{{ 'SEARCH.LOADING' | translate }}</span>
+      <span *ngIf="errorBusqueda" class="text-danger">{{ 'SEARCH.ERROR' | translate }}</span>
+      <span *ngIf="!clienteSeleccionado && !buscando && !errorBusqueda && (buscadorControl.value || '').trim().length < 2" class="text-muted">{{ 'SEARCH.MINIMUM' | translate }}</span>
+      <span *ngIf="mostrarResultados && clientesEncontrados.length === 10" class="text-muted">{{ 'SEARCH.LIMIT' | translate }}</span>
+    </div>
+
                                         <button
                                             *ngIf="clienteSeleccionado"
                                             (click)="limpiarSeleccion()"
@@ -80,7 +86,7 @@
                                         class="absolute z-10 w-full mt-1 bg-white border rounded-md shadow-lg">
                                        <ul class="max-h-60 overflow-auto">
                                            <li *ngFor="let cliente of clientesEncontrados"
-                                               (click)="seleccionarCliente(cliente)"
+                                                tabindex="0" role="button" (keydown.enter)="seleccionarCliente(cliente)" (keydown.space)="$event.preventDefault(); seleccionarCliente(cliente)" (click)="seleccionarCliente(cliente)"
                                                class="p-2 hover:bg-gray-100 cursor-pointer">
                                                {{cliente.nombres}} {{cliente.apellidos}} - {{cliente.numeroDocumento}}
                                            </li>
@@ -113,7 +119,7 @@
                         <!-- Loan Amount -->
                         <div class="elemento-form">
                             <label for="montoPrestamo" class="block mb-1 font-medium">{{ 'LOAN_CREATE.LOAN_AMOUNT' | translate }} *</label>
-                            <input type="number" id="montoPrestamo" formControlName="montoPrestamo" 
+                            <input type="text" appNumeroAgrupado inputmode="decimal" id="montoPrestamo" formControlName="montoPrestamo"
                                    class="w-full p-2 border rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                                    [class.border-red-500]="loanForm.get('montoPrestamo')?.touched && loanForm.get('montoPrestamo')?.invalid">
                             <div *ngIf="loanForm.get('montoPrestamo')?.touched && loanForm.get('montoPrestamo')?.invalid" 
@@ -130,7 +136,7 @@
                         <!-- Interest Rate -->
                         <div class="elemento-form ">
                             <label for="tasaInteres" class="block mb-1 font-medium">{{ 'LOAN_CREATE.INTEREST_RATE' | translate }} *</label>
-                            <input type="number" id="tasaInteres" formControlName="tasaInteres" 
+                            <input type="text" appNumeroAgrupado inputmode="decimal" id="tasaInteres" formControlName="tasaInteres"
                                    class="w-full p-2 border rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                                    [class.border-red-500]="loanForm.get('tasaInteres')?.touched && loanForm.get('tasaInteres')?.invalid">
                             <div *ngIf="loanForm.get('tasaInteres')?.touched && loanForm.get('tasaInteres')?.invalid" 

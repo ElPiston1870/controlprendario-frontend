@@ -2,6 +2,7 @@ import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { environment } from "../core/enviroment";
+import { TipoPrestamoPago } from '../pagos/interfaces/pago-consulta.interface';
 
 @Injectable({
     providedIn: 'root'
@@ -21,5 +22,10 @@ import { environment } from "../core/enviroment";
       return this.http.get(`${this.apiUrl}/documento-maquina/${idPrestamoMaquina}`, {
         responseType: 'blob'
       });
+    }
+
+    generarComprobantePago(idPago: number, tipo: TipoPrestamoPago): Observable<Blob> {
+      const ruta = tipo === 'vehiculos' ? 'comprobante-pago' : 'comprobante-pago-maquina';
+      return this.http.get(`${this.apiUrl}/${ruta}/${idPago}`, { responseType: 'blob' });
     }
   }

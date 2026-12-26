@@ -5,6 +5,7 @@ import { ClienteEditarComponent } from './clientes/components/cliente-editar/cli
 import { HomeComponent } from './home/components/home/home.component';
 import { PrestamosListaComponent } from './prestamos/components/prestamos-lista/prestamos-lista.component';
 import { PagosListaComponent } from './pagos/components/pagos-lista/pagos-lista.component';
+import { PagoDetalleComponent } from './pagos/components/pago-detalle/pago-detalle.component';
 import { MovimientoListaComponent } from './movimientos/components/movimiento-lista/movimiento-lista.component';
 import { PrestamosCrearComponent } from './prestamos/components/prestamos-crear/prestamos-crear.component';
 import { PrestamosEditarComponent } from './prestamos/components/prestamos-editar/prestamos-editar.component';
@@ -61,7 +62,9 @@ export const routes: Routes = [
         children: [
           { path: '', component: PagosListaComponent },
           { path: 'nuevo', component: PagosCrearComponent },
-          { path: 'new', component: PagosCrearMaquinaComponent }
+          { path: 'new', component: PagosCrearMaquinaComponent },
+          { path: 'ver/:id', component: PagoDetalleComponent, data: { tipoPrestamo: 'vehiculos' } },
+          { path: 'maquina/ver/:id', component: PagoDetalleComponent, data: { tipoPrestamo: 'maquinas' } }
         ]
     },
 

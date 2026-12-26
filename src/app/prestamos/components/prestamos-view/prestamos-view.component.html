@@ -22,7 +22,8 @@
                     <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
                         <h3 class="mb-0">{{ 'LOAN_VIEW.LOAN_NUMBER' | translate }} #{{ prestamo.idPrestamo }}</h3>
                         <div>
-                            <a [routerLink] = "'/pagos/nuevo'" class="btn btn-outline-warning me-2">
+                            <a [routerLink]="['/pagos/nuevo']" [queryParams]="{ prestamoId: prestamo.idPrestamo }"
+                               class="btn btn-outline-warning me-2" data-testid="agregar-pago">
                                 <i class="bi bi-cash"></i> Agregar pago
                             </a>
                             <app-report-button

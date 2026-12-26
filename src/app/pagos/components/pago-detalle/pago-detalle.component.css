@@ -1,0 +1,9 @@
+.pagina { min-height: 100vh; background-color: #f5f6fb; }
+.cuerpo { margin-top: 58px; min-width: 0; }
+.container { max-width: 1200px; }
+.importe { font-size: clamp(1.8rem, 4vw, 2.5rem); overflow-wrap: anywhere; }
+dt { color: #6c757d; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.25rem; }
+dd { margin-bottom: 1rem; overflow-wrap: anywhere; }
+.observaciones { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 1200px) { .lateral { width: 93px; } }
+@media (max-width: 700px) { .lateral { width: 0; } }

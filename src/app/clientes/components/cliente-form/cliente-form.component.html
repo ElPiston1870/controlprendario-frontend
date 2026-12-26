@@ -35,7 +35,7 @@
                         
                         <div class="opccion col-md-6 mb-3 text-success">
                           <label class="form-label">{{ 'CLIENT_FORM.DOCUMENT_NUMBER' | translate }}:</label>
-                          <input type="number" formControlName="numeroDocumento" class="text-cyan form-control">
+                          <input type="text" appNumeroAgrupado="identificador" [attr.inputmode]="clienteForm.get('tipoDocumento')?.value === 'PASAPORTE' ? 'text' : 'numeric'" formControlName="numeroDocumento" class="text-cyan form-control">
                           @if (clienteForm.get('numeroDocumento')?.errors?.['required'] && 
                                clienteForm.get('numeroDocumento')?.touched) {
                             <div class="text-danger">{{ 'CLIENT_FORM.FIELD_REQUIRED' | translate }}</div>
