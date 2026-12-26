@@ -1,58 +1,20 @@
-<div>
-  <div class="contenedor">
-    <div class="sidebar" [class.noactive]="isSidebarCollapsed">
-      <div class="nav-sidebar">
-        <div class="menu">
-          <p class="titulo">{{ 'SIDEBAR.MAIN' | translate }}</p>
-          <ul>
-            <li>
-              <a [routerLink]="['/home']">
-                <i class="bi bi-house-door"></i>
-                <span class="text-sidebar">{{ 'SIDEBAR.HOME' | translate }}</span>
-              </a>
-            </li>
-            <li>
-              <a [routerLink]="['/prestamos']">
-                <i class="bi bi-pencil-square"></i>
-                <span class="text-sidebar">{{ 'SIDEBAR.LOANS' | translate }}</span>
-              </a>
-            </li>
-            <li>
-              <a [routerLink]="['/pagos']">
-                <i class="bi bi-cash-coin"></i>
-                <span class="text-sidebar">{{ 'SIDEBAR.PAYMENTS' | translate }}</span>
-              </a>
-            </li>
-            <li>
-              <a [routerLink]="['/clientes']">
-                <i class="bi bi-person-square"></i>
-                <span class="text-sidebar">{{ 'SIDEBAR.CLIENTS' | translate }}</span>
-              </a>
-            </li>
-            <li>
-              <a [routerLink]="['/movimientos']">
-                <i class="bi bi-cash"></i>
-                <span class="text-sidebar">{{ 'SIDEBAR.MOVEMENTS' | translate }}</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div class="nav-sidebar">
-        <div class="menu">
-          <p class="titulo">{{ 'SIDEBAR.SETTINGS' | translate }}</p>
-          <ul>
-            <li>
-              <a [routerLink]="['/configuracion']">
-                <i class="bi bi-gear-fill"></i>
-                <span class="text-sidebar">{{ 'SIDEBAR.CONFIGURATION' | translate }}</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
+
+<button *ngIf="isMobile && !isSidebarCollapsed" class="sidebar-scrim" type="button" (click)="closeMenu()" [attr.aria-label]="'APPEARANCE.CLOSE_MENU' | translate"></button>
+<aside id="navegacion-principal" class="sidebar" [class.collapsed]="isSidebarCollapsed" [attr.inert]="isMobile && isSidebarCollapsed ? '' : null" [attr.aria-label]="'APPEARANCE.NAVIGATION' | translate">
+  <div class="sidebar-intro"><span class="sidebar-monogram">EP<span></span></span><div><strong>{{ 'APPEARANCE.WORKSPACE' | translate }}</strong><small>{{ 'APPEARANCE.MANAGEMENT' | translate }}</small></div></div>
+  <nav class="nav-sidebar">
+    <span class="nav-caption">{{ 'SIDEBAR.MAIN' | translate }}</span>
+    <ul>
+      <li><a [routerLink]="['/home']" routerLinkActive="nav-active" [routerLinkActiveOptions]="{exact: true}" ariaCurrentWhenActive="page" (click)="closeOnMobile()" [title]="'SIDEBAR.HOME' | translate"><i class="bi bi-grid-1x2" aria-hidden="true"></i><span class="text-sidebar">{{ 'SIDEBAR.HOME' | translate }}</span><i class="bi bi-chevron-right nav-arrow" aria-hidden="true"></i></a></li>
+      <li><a [routerLink]="['/prestamos']" routerLinkActive="nav-active" [routerLinkActiveOptions]="{exact: false}" ariaCurrentWhenActive="page" (click)="closeOnMobile()" [title]="'SIDEBAR.LOANS' | translate"><i class="bi bi-wallet2" aria-hidden="true"></i><span class="text-sidebar">{{ 'SIDEBAR.LOANS' | translate }}</span><i class="bi bi-chevron-right nav-arrow" aria-hidden="true"></i></a></li>
+      <li><a [routerLink]="['/pagos']" routerLinkActive="nav-active" [routerLinkActiveOptions]="{exact: false}" ariaCurrentWhenActive="page" (click)="closeOnMobile()" [title]="'SIDEBAR.PAYMENTS' | translate"><i class="bi bi-receipt" aria-hidden="true"></i><span class="text-sidebar">{{ 'SIDEBAR.PAYMENTS' | translate }}</span><i class="bi bi-chevron-right nav-arrow" aria-hidden="true"></i></a></li>
+      <li><a [routerLink]="['/clientes']" routerLinkActive="nav-active" [routerLinkActiveOptions]="{exact: false}" ariaCurrentWhenActive="page" (click)="closeOnMobile()" [title]="'SIDEBAR.CLIENTS' | translate"><i class="bi bi-people" aria-hidden="true"></i><span class="text-sidebar">{{ 'SIDEBAR.CLIENTS' | translate }}</span><i class="bi bi-chevron-right nav-arrow" aria-hidden="true"></i></a></li>
+      <li><a [routerLink]="['/movimientos']" routerLinkActive="nav-active" [routerLinkActiveOptions]="{exact: false}" ariaCurrentWhenActive="page" (click)="closeOnMobile()" [title]="'SIDEBAR.MOVEMENTS' | translate"><i class="bi bi-arrow-left-right" aria-hidden="true"></i><span class="text-sidebar">{{ 'SIDEBAR.MOVEMENTS' | translate }}</span><i class="bi bi-chevron-right nav-arrow" aria-hidden="true"></i></a></li>
+    </ul>
+  </nav>
+  <div class="sidebar-bottom">
+    <span class="nav-caption">{{ 'SIDEBAR.SETTINGS' | translate }}</span>
+    <a [routerLink]="['/configuracion']" routerLinkActive="nav-active" ariaCurrentWhenActive="page" (click)="closeOnMobile()" [title]="'SIDEBAR.CONFIGURATION' | translate"><i class="bi bi-sliders2" aria-hidden="true"></i><span class="text-sidebar">{{ 'SIDEBAR.CONFIGURATION' | translate }}</span></a>
+    <div class="sidebar-note"><i class="bi bi-shield-check" aria-hidden="true"></i><span>{{ 'APPEARANCE.ORDER' | translate }}<small>El Pistón · Control Prendario</small></span></div>
   </div>
-  
- 
-</div>
+</aside>

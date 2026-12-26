@@ -5,7 +5,7 @@
         <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100">
             <div class="container mx-auto px-6 py-8">
                 <div class="titulo d-flex align-items-center justify-content-between">
-                    <h2 class="text-success">{{ 'PAYMENTS.TITLE' | translate }}</h2>
+                    <div class="list-heading"><span class="eyebrow">EL PISTÓN / {{ 'SIDEBAR.MAIN' | translate }}</span><h2>{{ 'PAYMENTS.TITLE' | translate }}</h2><p>{{ 'DESIGN.PAYMENTS_SUBTITLE' | translate }}</p></div>
 
                     <!-- Button trigger modal -->
                     <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#exampleModal">
@@ -49,9 +49,7 @@
                      <option value="maquinas">Máquinas</option>
                 </select>
 
-                <app-paginacion [currentPage]="currentPage" [pageSize]="pageSize" [totalItems]="totalItems"
-                      [totalPages]="totalPages" [pages]="pages" [loading]="loading"
-                      (pageChange)="onPageChange($event)" (sizeChange)="cambiarTamano($event)"></app-paginacion>
+                
 
                 <!-- Loading State -->
                 <div *ngIf="loading" class="flex justify-center items-center py-8">

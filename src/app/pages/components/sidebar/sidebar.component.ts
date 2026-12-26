@@ -1,4 +1,4 @@
-import { Component, OnInit, HostListener, OnDestroy } from '@angular/core';
+import { Component, OnInit, HostListener, OnDestroy, HostBinding } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { Subject, takeUntil } from 'rxjs';
@@ -16,6 +16,13 @@ export class SidebarComponent implements OnInit, OnDestroy {
   isSidebarCollapsed = false;
   private destroy$ = new Subject<void>();
   showSupportModal = false;
+  isMobile = false;
+  private lastMobile?: boolean;
+  @HostBinding('class.is-collapsed') get collapsed(): boolean { return this.isSidebarCollapsed; }
+
+  closeOnMobile(): void { if (this.isMobile) this.sidebarService.setSidebarState(true); }
+  closeMenu(): void { this.sidebarService.setSidebarState(true); }
+  @HostListener('document:keydown.escape') onEscape(): void { this.closeOnMobile(); }
 
   constructor(
     private sidebarService: SidebarService,
@@ -43,8 +50,11 @@ export class SidebarComponent implements OnInit, OnDestroy {
 
   checkScreenSize(): void {
     if (typeof window !== 'undefined') {
-      const isSmallScreen = window.innerWidth <= 700;
-      this.sidebarService.setSidebarState(isSmallScreen);
+      this.isMobile = window.innerWidth <= 900;
+      if (this.lastMobile !== this.isMobile) {
+        this.sidebarService.setSidebarState(this.isMobile);
+        this.lastMobile = this.isMobile;
+      }
     }
   }
 

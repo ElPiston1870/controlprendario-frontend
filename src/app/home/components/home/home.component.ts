@@ -7,6 +7,7 @@ import { PrestamoService } from '../../../prestamos/services/prestamo.service';
 import { MovimientoService } from '../../../movimientos/services/movimiento.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { Maquina, Prestamo } from '../../../prestamos/models/prestamo.interface';
+import { AnimatedMoneyComponent } from '../../../core/appearance/animated-money.component';
 
 interface ResumenNegocio {
   dineroFluyendo: number;
@@ -19,7 +20,7 @@ interface ResumenNegocio {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [TranslateModule, CommonModule, SidebarComponent, HeaderComponent, RouterModule],
+  imports: [TranslateModule, CommonModule, SidebarComponent, HeaderComponent, RouterModule, AnimatedMoneyComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })

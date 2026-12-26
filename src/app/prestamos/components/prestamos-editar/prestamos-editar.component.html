@@ -27,7 +27,7 @@
                             <div class="elemento-form">
                                 <label for="tipoVehiculo" class="block mb-1">{{ 'LOAN_EDIT.VEHICLE_TYPE' | translate }} *</label>
                                 <select id="tipoVehiculo" formControlName="tipoVehiculo" 
-                                        class="w-full p-2 border rounded"
+                                        class="form-select w-full p-2 border rounded"
                                         [class.border-red-500]="vehicleForm.get('tipoVehiculo')?.touched && vehicleForm.get('tipoVehiculo')?.invalid">
                                     <option value="">{{ 'LOAN_EDIT.SELECT_TYPE' | translate }}</option>
                                     <option *ngFor="let tipo of tiposVehiculo" [value]="tipo">
@@ -44,7 +44,7 @@
                             <div class="elemento-form">
                                 <label for="marca" class="block mb-1">{{ 'LOAN_CREATE.BRAND' | translate }} *</label>
                                 <input type="text" id="marca" formControlName="marca" 
-                                       class="w-full p-2 border rounded"
+                                       class="form-control w-full p-2 border rounded"
                                        [class.border-red-500]="vehicleForm.get('marca')?.touched && vehicleForm.get('marca')?.invalid">
                                 <div *ngIf="vehicleForm.get('marca')?.touched && vehicleForm.get('marca')?.invalid" 
                                      class="text-red-500 text-sm mt-1">
@@ -56,7 +56,7 @@
                             <div class="elemento-form">
                                 <label for="linea" class="block mb-1">{{ 'LOAN_CREATE.LINE' | translate }} *</label>
                                 <input type="text" id="linea" formControlName="linea" 
-                                       class="w-full p-2 border rounded"
+                                       class="form-control w-full p-2 border rounded"
                                        [class.border-red-500]="vehicleForm.get('linea')?.touched && vehicleForm.get('linea')?.invalid">
                                 <div *ngIf="vehicleForm.get('linea')?.touched && vehicleForm.get('linea')?.invalid" 
                                      class="text-red-500 text-sm mt-1">
@@ -68,7 +68,7 @@
                             <div class="elemento-form">
                                 <label for="modelo" class="block mb-1">{{ 'LOAN_CREATE.MODEL' | translate }} *</label>
                                 <select id="modelo" formControlName="modelo" 
-                                        class="w-full p-2 border rounded"
+                                        class="form-select w-full p-2 border rounded"
                                         [class.border-red-500]="vehicleForm.get('modelo')?.touched && vehicleForm.get('modelo')?.invalid">
                                     <option value="">{{ 'LOAN_CREATE.SELECT_YEAR' | translate }}</option>
                                     <option *ngFor="let anio of modelosDisponibles" [value]="anio">
@@ -87,7 +87,7 @@
                             <div class="elemento-form">
                                 <label for="placa" class="block mb-1">{{ 'LOAN_CREATE.CYLINDER_CAPACITY' | translate }} *</label>
                                 <input type="text" id="placa" formControlName="placa" 
-                                       class="w-full p-2 border rounded uppercase"
+                                       class="form-control w-full p-2 border rounded uppercase"
                                        [class.border-red-500]="vehicleForm.get('placa')?.touched && vehicleForm.get('placa')?.invalid">
                                 <div *ngIf="vehicleForm.get('placa')?.touched && vehicleForm.get('placa')?.invalid" 
                                      class="text-red-500 text-sm mt-1">
@@ -99,7 +99,7 @@
                             <div class="elemento-form">
                                 <label for="cilindraje" class="block mb-1">{{ 'LOAN_CREATE.CYLINDER_CAPACITY' | translate }} *</label>
                                 <input type="text" appNumeroAgrupado inputmode="decimal" id="cilindraje" formControlName="cilindraje"
-                                       class="w-full p-2 border rounded"
+                                       class="form-control w-full p-2 border rounded"
                                        [class.border-red-500]="vehicleForm.get('cilindraje')?.touched && vehicleForm.get('cilindraje')?.invalid">
                                 <div *ngIf="vehicleForm.get('cilindraje')?.touched && vehicleForm.get('cilindraje')?.invalid" 
                                      class="text-red-500 text-sm mt-1">
@@ -111,7 +111,7 @@
                             <div class="elemento-form">
                                 <label for="color" class="block mb-1">{{ 'LOAN_CREATE.COLOR' | translate }} *</label>
                                 <input type="text" id="color" formControlName="color" 
-                                       class="w-full p-2 border rounded"
+                                       class="form-control w-full p-2 border rounded"
                                        [class.border-red-500]="vehicleForm.get('color')?.touched && vehicleForm.get('color')?.invalid">
                                 <div *ngIf="vehicleForm.get('color')?.touched && vehicleForm.get('color')?.invalid" 
                                      class="text-red-500 text-sm mt-1">
@@ -123,7 +123,7 @@
                             <div class="elemento-form">
                                 <label for="numeroMotor" class="block mb-1">{{ 'LOAN_CREATE.ENGINE_NUMBER' | translate }} *</label>
                                 <input type="text" id="numeroMotor" formControlName="numeroMotor" 
-                                       class="w-full p-2 border rounded uppercase"
+                                       class="form-control w-full p-2 border rounded uppercase"
                                        [class.border-red-500]="vehicleForm.get('numeroMotor')?.touched && vehicleForm.get('numeroMotor')?.invalid">
                                 <div *ngIf="vehicleForm.get('numeroMotor')?.touched && vehicleForm.get('numeroMotor')?.invalid" 
                                      class="text-red-500 text-sm mt-1">
@@ -135,7 +135,7 @@
                             <div class="elemento-form">
                                 <label for="numeroChasis" class="block mb-1">{{ 'LOAN_CREATE.CHASSIS_NUMBER' | translate }} *</label>
                                 <input type="text" id="numeroChasis" formControlName="numeroChasis" 
-                                       class="w-full p-2 border rounded uppercase"
+                                       class="form-control w-full p-2 border rounded uppercase"
                                        [class.border-red-500]="vehicleForm.get('numeroChasis')?.touched && vehicleForm.get('numeroChasis')?.invalid">
                                 <div *ngIf="vehicleForm.get('numeroChasis')?.touched && vehicleForm.get('numeroChasis')?.invalid" 
                                      class="text-red-500 text-sm mt-1">
@@ -147,7 +147,7 @@
                             <div class="elemento-form">
                                 <label for="sitioMatricula" class="block mb-1">{{ 'LOAN_CREATE.REGISTRATION_PLACE' | translate }} *</label>
                                 <input type="text" id="sitioMatricula" formControlName="sitioMatricula" 
-                                       class="w-full p-2 border rounded"
+                                       class="form-control w-full p-2 border rounded"
                                        [class.border-red-500]="vehicleForm.get('sitioMatricula')?.touched && vehicleForm.get('sitioMatricula')?.invalid">
                                 <div *ngIf="vehicleForm.get('sitioMatricula')?.touched && vehicleForm.get('sitioMatricula')?.invalid" 
                                      class="text-red-500 text-sm mt-1">
@@ -159,7 +159,7 @@
                             <div class="elemento-form">
                                 <label for="fechaMatricula" class="block mb-1">{{ 'LOAN_CREATE.REGISTRATION_DATE' | translate }} *</label>
                                 <input type="date" id="fechaMatricula" formControlName="fechaMatricula" 
-                                       class="w-full p-2 border rounded"
+                                       class="form-control w-full p-2 border rounded"
                                        [class.border-red-500]="vehicleForm.get('fechaMatricula')?.touched && vehicleForm.get('fechaMatricula')?.invalid">
                                 <div *ngIf="vehicleForm.get('fechaMatricula')?.touched && vehicleForm.get('fechaMatricula')?.invalid" 
                                      class="text-red-500 text-sm mt-1">
@@ -171,7 +171,7 @@
                             <div class="elemento-form">
                                 <label for="propietario" class="block mb-1">{{ 'LOAN_CREATE.OWNER' | translate }} *</label>
                                 <input type="text" id="propietario" formControlName="propietario" 
-                                       class="w-full p-2 border rounded"
+                                       class="form-control w-full p-2 border rounded"
                                        [class.border-red-500]="vehicleForm.get('propietario')?.touched && vehicleForm.get('propietario')?.invalid">
                                 <div *ngIf="vehicleForm.get('propietario')?.touched && vehicleForm.get('propietario')?.invalid" 
                                      class="text-red-500 text-sm mt-1">
@@ -183,7 +183,7 @@
                             <div class="elemento-form">
                                 <label for="numeroDocumentoPropietario" class="block mb-1">{{ 'LOAN_CREATE.OWNER_DOCUMENT' | translate }} *</label>
                                 <input type="text" id="numeroDocumentoPropietario" formControlName="numeroDocumentoPropietario" 
-                                       class="w-full p-2 border rounded"
+                                       class="form-control w-full p-2 border rounded"
                                        [class.border-red-500]="vehicleForm.get('numeroDocumentoPropietario')?.touched && vehicleForm.get('numeroDocumentoPropietario')?.invalid">
                                 <div *ngIf="vehicleForm.get('numeroDocumentoPropietario')?.touched && vehicleForm.get('numeroDocumentoPropietario')?.invalid" 
                                      class="text-red-500 text-sm mt-1">
@@ -212,7 +212,7 @@
                                                 id="buscadorClientes"
                                                 type="text"
                                                 [formControl]="buscadorControl" autocomplete="off" [attr.aria-busy]="buscando" (keydown.escape)="mostrarResultados = false"
-                                                class="w-full p-2 border rounded"
+                                                class="form-control w-full p-2 border rounded"
                                                 placeholder="{{ 'LOAN_EDIT.SEARCH_CLIENT_PLACEHOLDER' | translate }}"
                                                 [class.border-red-500]="loanForm.get('idCliente')?.touched && loanForm.get('idCliente')?.invalid"
                                             ><div class="small mt-1" role="status" aria-live="polite">
@@ -265,7 +265,7 @@
                             <div class="elemento-form">
                                 <label for="montoPrestamo" class="block mb-1 font-medium">{{ 'LOAN_CREATE.LOAN_AMOUNT' | translate }} *</label>
                                 <input type="text" appNumeroAgrupado inputmode="decimal" id="montoPrestamo" formControlName="montoPrestamo"
-                                       class="w-full p-2 border rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                       class="form-control w-full p-2 border rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                                        [class.border-red-500]="loanForm.get('montoPrestamo')?.touched && loanForm.get('montoPrestamo')?.invalid">
                                 <div *ngIf="loanForm.get('montoPrestamo')?.touched && loanForm.get('montoPrestamo')?.invalid" 
                                      class="text-red-500 text-sm mt-1">
@@ -282,7 +282,7 @@
                             <div class="elemento-form">
                                 <label for="tasaInteres" class="block mb-1 font-medium">{{ 'LOAN_CREATE.INTEREST_RATE' | translate }} *</label>
                                 <input type="text" appNumeroAgrupado inputmode="decimal" id="tasaInteres" formControlName="tasaInteres"
-                                       class="w-full p-2 border rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                       class="form-control w-full p-2 border rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                                        [class.border-red-500]="loanForm.get('tasaInteres')?.touched && loanForm.get('tasaInteres')?.invalid">
                                 <div *ngIf="loanForm.get('tasaInteres')?.touched && loanForm.get('tasaInteres')?.invalid" 
                                      class="text-red-500 text-sm mt-1">

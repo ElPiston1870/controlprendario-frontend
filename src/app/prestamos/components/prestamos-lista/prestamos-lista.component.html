@@ -5,7 +5,7 @@
         <main class="">
             <div class="container mx-auto px-6 py-8">
                 <div class=" titulo d-flex align-items-center justify-content-between ">
-                    <h2 class="text-success">{{ 'LOANS.TITLE' | translate }}</h2>
+                    <div class="list-heading"><span class="eyebrow">EL PISTÓN / {{ 'SIDEBAR.MAIN' | translate }}</span><h2>{{ 'LOANS.TITLE' | translate }}</h2><p>{{ 'DESIGN.LOANS_SUBTITLE' | translate }}</p></div>
 
 
                     <!-- Button trigger modal -->
@@ -50,9 +50,7 @@
                     <option value="maquinas">Máquinas</option>
                 </select>
 
-                <app-paginacion [currentPage]="currentPage" [pageSize]="pageSize" [totalItems]="totalItems"
-                      [totalPages]="totalPages" [pages]="pages" [loading]="loading"
-                      (pageChange)="onPageChange($event)" (sizeChange)="cambiarTamano($event)"></app-paginacion>
+                
 
 
                 <!-- Loading State -->
@@ -187,17 +185,17 @@
                                         </span>
                                     </td>
                                     <td >
-                                        <button (click)="verPrestamo(prestamo)" class="btn btn-sm me-2">
+                                        <button  (click)="verPrestamo(prestamo)" class="btn btn-sm me-2" [attr.aria-label]="'DESIGN.VIEW' | translate" [title]="'DESIGN.VIEW' | translate">
                                             <i class="bi bi-eye text-success"></i>
                                         </button>
-                                        <button
+                                        <button 
                                             (click)="navigateToEdit(prestamo)"
-                                            class="btn btn-sm">
+                                            class="btn btn-sm" [attr.aria-label]="'DESIGN.EDIT' | translate" [title]="'DESIGN.EDIT' | translate">
                                             <i class="bi bi-pencil text-success"></i>
                                         </button>
-                                        <button
+                                        <button 
                                             (click)="deletePrestamo(prestamo)"
-                                            class="btn btn-sm">
+                                            class="btn btn-sm" [attr.aria-label]="'DESIGN.DELETE' | translate" [title]="'DESIGN.DELETE' | translate">
                                             <i class="bi bi-x-lg text-success"></i>
                                         </button>
                                     </td>

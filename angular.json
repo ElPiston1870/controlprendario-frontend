@@ -31,15 +31,15 @@
               }
             ],
             "styles": [
-              "src/styles.css",
               "public/scss/custom.css",
+              "src/styles.css",
               "node_modules/bootstrap-icons/font/bootstrap-icons.min.css"
             ],
             "scripts": [
-             "node_modules/@popperjs/core/dist/umd/popper.min.js",
-             "node_modules/bootstrap/dist/js/bootstrap.min.js",
-             "public/Javascript/jquery-3.7.1.js",
-             "public/Javascript/Index.js"
+              "node_modules/@popperjs/core/dist/umd/popper.min.js",
+              "node_modules/bootstrap/dist/js/bootstrap.min.js",
+              "public/Javascript/jquery-3.7.1.js",
+              "public/Javascript/Index.js"
             ],
             "server": "src/main.server.ts",
             "prerender": true,
@@ -96,7 +96,11 @@
             ],
             "tsConfig": "tsconfig.spec.json",
             "assets": [
-              { "glob": "**/*", "input": "src/assets", "output": "/assets/" },
+              {
+                "glob": "**/*",
+                "input": "src/assets",
+                "output": "/assets/"
+              },
               {
                 "glob": "**/*",
                 "input": "public"

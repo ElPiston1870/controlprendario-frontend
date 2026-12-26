@@ -3,12 +3,10 @@
     "SEARCH_PLACEHOLDER": "Search loans...",
     "LOGOUT": "Log Out"
   },
-
   "ROLES": {
     "ADMIN": "Administrator",
     "GERENTE": "Manager"
   },
-
   "SIDEBAR": {
     "MAIN": "Main",
     "HOME": "Home",
@@ -24,7 +22,6 @@
     "CLOSE": "Close",
     "SEND": "Send email"
   },
-
   "LOANS": {
     "TITLE": "Loans",
     "NEW_LOAN": "+ New Loan",
@@ -46,7 +43,6 @@
     "STATUS_VENCIDO": "Overdue",
     "STATUS_PAGADO": "Paid"
   },
-
   "LOAN_CREATE": {
     "TITLE": "New Loan",
     "GENERAL_INFO": "General Information",
@@ -92,7 +88,6 @@
     "CAMIONETA": "Pickup Truck",
     "CAMION": "Truck"
   },
-
   "LOAN_EDIT": {
     "TITLE": "Edit Loan",
     "EDIT_MODE": "Edit Mode",
@@ -110,7 +105,6 @@
     "SUCCESS_MESSAGE": "Loan updated successfully",
     "ERROR_MESSAGE": "Error updating the loan"
   },
-
   "LOAN_VIEW": {
     "LOADING": "Loading...",
     "LOAN_NUMBER": "Loan",
@@ -399,8 +393,7 @@
     "ERROR_INVALID_CREDENTIALS": "Invalid credentials",
     "ERROR_LOGIN": "Login error"
   },
-
-  "REPORT": {   
+  "REPORT": {
     "GENERATE": "Document Generate"
   },
   "SEARCH": {
@@ -421,7 +414,7 @@
     "ALL": "All",
     "VEHICLES": "Vehicles",
     "MACHINES": "Machines"
-},
+  },
   "PAYMENT_DETAIL": {
     "TITLE": "Payment details",
     "PAYMENT_INFO": "Payment information",
@@ -440,18 +433,68 @@
     "NOT_FOUND": "This payment was not found. It may have been removed or the link is incorrect.",
     "INVALID_ID": "The payment identifier is invalid.",
     "ERROR_LOADING": "The payment could not be loaded. Please try again."
-},
+  },
   "PAYMENT_RECEIPT": {
     "GENERATE": "Generate receipt",
     "GENERATING": "Generating receipt…",
     "ERROR": "The receipt could not be generated. Please try again.",
     "NOT_FOUND": "The receipt for this payment was not found.",
     "POPUP_BLOCKED": "Allow pop-up windows to open the receipt and try again."
-},
+  },
   "PAYMENT_CONTEXT": {
     "LOADING": "Loading the selected loan…",
     "INVALID_ID": "The loan identifier is invalid. Select a loan to continue.",
     "NOT_FOUND": "The selected loan was not found. You can search for another loan to register the payment.",
     "ERROR_LOADING": "The selected loan could not be loaded. Try again or search for it in the form."
-}
+  },
+  "APPEARANCE": {
+    "TITLE": "Appearance",
+    "DESCRIPTION": "Choose the environment that feels right for you.",
+    "LIGHT": "Light mode",
+    "DARK": "Dark mode",
+    "SYSTEM": "Use system setting",
+    "SWITCH_LIGHT": "Switch to light mode",
+    "SWITCH_DARK": "Switch to dark mode",
+    "HEADER": "Main toolbar",
+    "MENU": "Open or collapse menu",
+    "CLOSE_MENU": "Close menu",
+    "NAVIGATION": "Main navigation",
+    "WORKSPACE": "My business",
+    "MANAGEMENT": "Loan management",
+    "ORDER": "Every detail, in its place.",
+    "SETTINGS_DESCRIPTION": "A workspace that feels like yours.",
+    "MOTION": "Smooth animations",
+    "MOTION_DESCRIPTION": "Transitions and motion details. Your device’s reduced motion preference is respected.",
+    "LANGUAGE": "Language"
+  },
+  "DESIGN": {
+    "HOME_SUBTITLE": "Loans, payments and transactions. A look at your business.",
+    "REGISTER_PAYMENT": "Register payment",
+    "HERO_TITLE": "Every transaction counts.",
+    "HERO_ACCENT": "Stay in control.",
+    "HERO_DESCRIPTION": "Your operation, organized in one place.",
+    "EXPLORE_LOANS": "Explore loans",
+    "FLOWING_DESCRIPTION": "Original amount of loans that remain open.",
+    "FLOWING_STATES": "Includes active, overdue and pending loans.",
+    "AVAILABLE_DESCRIPTION": "Balance of transactions, payments and loans.",
+    "AVAILABLE_FOOTNOTE": "Availability recorded in the system.",
+    "LOANS_ACTION": "View and manage your portfolio",
+    "CLIENTS_ACTION": "Meet the people who trust you",
+    "MOVEMENTS_ACTION": "Review your income and expenses",
+    "FOLLOW_UP": "FOLLOW UP",
+    "ATTENTION_TITLE": "Loans that need attention",
+    "OVERDUE_MACHINES": "Overdue machines",
+    "LOANS_SUBTITLE": "Your vehicle and machine portfolio, in one place.",
+    "PAYMENTS_SUBTITLE": "Review each payment and access its receipt.",
+    "CLIENTS_SUBTITLE": "All your customer information, always at hand.",
+    "MOVEMENTS_SUBTITLE": "Follow every inflow and outflow of your business.",
+    "NEW": "New",
+    "VIEW": "View details",
+    "EDIT": "Edit",
+    "DELETE": "Delete",
+    "LOAN_TYPE": "Which loan would you like to register?",
+    "VEHICLE_LOAN": "Vehicle loan",
+    "MACHINE_LOAN": "Machine loan",
+    "LOAN_TYPE_DESCRIPTION": "Choose the collateral type to continue."
+  }
 }

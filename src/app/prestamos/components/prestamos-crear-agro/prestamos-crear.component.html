@@ -22,7 +22,7 @@
                         <div class="elemento-form">
                             <label for="tipoMaquina" class="block mb-1">Tipo de maquina *</label>
                             <select id="tipoMaquina" formControlName="tipoMaquina" 
-                                    class="w-full p-2 border rounded"
+                                    class="form-select w-full p-2 border rounded"
                                     [class.border-red-500]="loanForm.get('tipoMaquina')?.touched && loanForm.get('tipoMaquina')?.invalid">
                                 <option value="">Tipo de máquina</option>
                                 <option *ngFor="let tipo of tiposMaquinas" [value]="tipo">
@@ -39,7 +39,7 @@
                         <div class="elemento-form">
                             <label for="marcaMaquina" class="block mb-1">{{ 'LOAN_CREATE.BRAND' | translate }} *</label>
                             <input type="text" id="marcaMaquina" formControlName="marcaMaquina" 
-                                   class="w-full p-2 border rounded"
+                                   class="form-control w-full p-2 border rounded"
                                    [class.border-red-500]="loanForm.get('marcaMaquina')?.touched && loanForm.get('marcaMaquina')?.invalid">
                             <div *ngIf="loanForm.get('marcaMaquina')?.touched && loanForm.get('marcaMaquina')?.invalid" 
                                  class="text-red-500 text-sm mt-1">
@@ -61,7 +61,7 @@
                                             id="buscadorClientes"
                                             type="text"
                                             [formControl]="buscadorControl" autocomplete="off" [attr.aria-busy]="buscando" (keydown.escape)="mostrarResultados = false"
-                                            class="w-full p-2 border rounded"
+                                            class="form-control w-full p-2 border rounded"
                                             placeholder="{{ 'LOAN_CREATE.SEARCH_CLIENT_PLACEHOLDER' | translate }}"
                                             [class.border-red-500]="loanForm.get('idCliente')?.touched && loanForm.get('idCliente')?.invalid"
                                         ><div class="small mt-1" role="status" aria-live="polite">
@@ -120,7 +120,7 @@
                         <div class="elemento-form">
                             <label for="montoPrestamo" class="block mb-1 font-medium">{{ 'LOAN_CREATE.LOAN_AMOUNT' | translate }} *</label>
                             <input type="text" appNumeroAgrupado inputmode="decimal" id="montoPrestamo" formControlName="montoPrestamo"
-                                   class="w-full p-2 border rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                   class="form-control w-full p-2 border rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                                    [class.border-red-500]="loanForm.get('montoPrestamo')?.touched && loanForm.get('montoPrestamo')?.invalid">
                             <div *ngIf="loanForm.get('montoPrestamo')?.touched && loanForm.get('montoPrestamo')?.invalid" 
                                  class="text-red-500 text-sm mt-1">
@@ -137,7 +137,7 @@
                         <div class="elemento-form ">
                             <label for="tasaInteres" class="block mb-1 font-medium">{{ 'LOAN_CREATE.INTEREST_RATE' | translate }} *</label>
                             <input type="text" appNumeroAgrupado inputmode="decimal" id="tasaInteres" formControlName="tasaInteres"
-                                   class="w-full p-2 border rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                   class="form-control w-full p-2 border rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                                    [class.border-red-500]="loanForm.get('tasaInteres')?.touched && loanForm.get('tasaInteres')?.invalid">
                             <div *ngIf="loanForm.get('tasaInteres')?.touched && loanForm.get('tasaInteres')?.invalid" 
                                  class="text-red-500 text-sm mt-1">
@@ -155,7 +155,7 @@
                             <label for="observaciones" class="block mb-1 font-medium">{{ 'LOAN_CREATE.OBSERVATIONS' | translate }}</label>
                             <textarea id="observaciones" formControlName="observaciones" 
                                     rows="4"
-                                    class=""
+                                    class="form-control "
                                     placeholder="{{ 'LOAN_CREATE.OBSERVATIONS_PLACEHOLDER' | translate }}"></textarea>
                         </div>
                     </div>

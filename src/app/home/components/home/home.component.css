@@ -1,61 +1,8 @@
-.pagina {
-  background-color: #f5f6fb;
-  height: 100vh; /* 100vh menos la altura del header */
-  overflow: hidden; /* Evita scroll en el contenedor principal */
-}
-.altura-main {
-    height: calc(100vh - 58px);
-    padding-top: 60px;
-}
-@media (max-width: 1200px) {
-  .lateral {
-    width: 93px;
-  }
-}
-@media (max-width: 700) {
-  .lateral {
-    width: 0;
-  }
-}
 
-.titulo {
-  height: auto;
-  margin-bottom: 30px;
-}
-
-.cuerpo {
-  margin-top: 58px !important;
-  width: auto;
-  margin-left: 5%;
-  margin-right: 5%;
-}
-
-.card {
-  transition: transform 0.2s;
-  border: none;
-  border-radius: 10px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-.card:hover {
-  transform: translateY(-5px);
-}
-
-.progress {
-  height: 8px;
-  border-radius: 4px;
-}
-
-.progress-bar {
-  transition: width 0.6s ease;
-}
-
-.list-group-item {
-  border: none;
-  background-color: transparent;
-  padding: 0.5rem 0;
-}
-
-.badge {
-  font-size: 0.9em;
-}
+.overview-banner { position: relative; overflow: hidden; background: #142e61; color: #f6f8ff; border-radius: 22px; padding: 31px 36px; margin-bottom: 25px; min-height: 242px; }
+.banner-copy { position: relative; z-index: 1; max-width: 65%; }.banner-label { display: flex; align-items: center; gap: 7px; color: #bfcee8; font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; }.banner-label > span { width: 5px; height: 5px; background: #c0ef7c; border-radius: 50%; }
+.banner-copy h2 { color: #f6f8ff; font-size: clamp(1.7rem,3vw,2.55rem); margin: 16px 0 10px; font-weight: 550; line-height: 1.08; }.banner-copy h2 em { color: #c0ef7c; font-style: normal; }.banner-copy p { color: #c1cee3; font-size: .8rem; margin: 0 0 16px; }.banner-copy > a { display: inline-flex; gap: 16px; color: #fff; border-bottom: 1px solid #ffffff50; padding-bottom: 4px; font-size: .75rem; }.banner-art { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: min(37%,360px); color: #fff; }
+.metrics-grid { margin-bottom: 25px; }.metric-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 19px; }.metric-label { color: var(--cp-muted); font-size: .8rem; font-weight: 550; }.metric-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--cp-primary-soft); color: var(--cp-primary); }.metric-value { font-size: clamp(1.6rem,2.6vw,2.45rem); margin: 0 0 8px; font-variant-numeric: tabular-nums; letter-spacing: -.055em; }.metric-card p { font-size: .72rem; color: var(--cp-muted); margin-bottom: 20px; }.metric-footnote { display: block; color: var(--cp-muted); font-size: .6rem; margin-top: 11px; }.available-card .metric-icon { color: var(--cp-good); background: color-mix(in srgb,var(--cp-good) 12%,transparent); }
+.quick-actions { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-bottom: 36px; }.quick-action { display: flex; align-items: center; gap: 13px; padding: 17px; border: 1px solid var(--cp-line); border-radius: 14px; color: var(--cp-text); background: var(--cp-surface); font-size: .8rem; font-weight: 600; }.quick-icon { color: var(--cp-primary); font-size: 1.1rem; }.quick-action small { display: block; font-weight: 400; font-size: .63rem; color: var(--cp-muted); margin-top: 3px; }.quick-action > i:last-child { margin-left: auto; color: var(--cp-muted); font-size: .75rem; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }.section-heading .eyebrow { margin-bottom: 7px; }.section-heading h2 { font-size: 1.3rem; margin: 0; }.overdue-heading { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 15px; }.overdue-heading h3 { display: flex; gap: 9px; font-size: .9rem; margin: 0; }.overdue-heading h3 i { color: var(--cp-muted); }.overdue-item { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 15px 0; }.overdue-item strong { display: block; font-weight: 550; font-size: .7rem; }.overdue-item small { display: flex; align-items: center; gap: 5px; color: var(--cp-danger); font-size: .6rem; margin-top: 5px; }.overdue-dot { width: 4px; height: 4px; background: var(--cp-danger); border-radius: 50%; }.overdue-amount { display: flex; align-items: center; gap: 12px; font-size: .75rem; white-space: nowrap; font-variant-numeric: tabular-nums; }.overdue-amount i { color: var(--cp-muted); font-size: .6rem; }.empty-state { padding: 25px; text-align: center; color: var(--cp-muted); }.empty-state i { font-size: 1.8rem; color: var(--cp-good); }.empty-state p { font-size: .8rem; margin: 10px 0; }
+@media(max-width:700px) { .overview-banner { padding: 25px; }.banner-copy { max-width: 100%; }.banner-art { right: -70px; opacity: .2; width: 65%; }.quick-actions { grid-template-columns: 1fr; gap: 10px; }.metric-value { font-size: 2rem; }.overdue-amount { font-size: .68rem; gap: 6px; } }

@@ -9,11 +9,12 @@ import { PrestamoService } from '../../../prestamos/services/prestamo.service';
 import { Maquina, Prestamo } from '../../../prestamos/models/prestamo.interface';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { busquedaDinamica } from '../../../core/search/busqueda-dinamica';
+import { ThemeToggleComponent } from '../../../core/appearance/theme-toggle.component';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, TranslateModule],
+  imports: [CommonModule, FormsModule, RouterModule, TranslateModule, ThemeToggleComponent],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css'
 })
@@ -30,7 +31,7 @@ export class HeaderComponent implements OnInit {
   searchError = false;
   private readonly searchSubject = new Subject<string>();
 
-  constructor(private sidebarService: SidebarService, private router: Router,
+  constructor(readonly sidebarService: SidebarService, private router: Router,
     private prestamoService: PrestamoService, private translateService: TranslateService) {}
 
   ngOnInit(): void {

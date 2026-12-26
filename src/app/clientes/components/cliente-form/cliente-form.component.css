@@ -1,16 +1,3 @@
-.opccion{
-    width: 294px;
-}
-.opccion select input{
-    width: 270px;
-}
-.modal-content{
-    width: 625px;
-}
-.btn-guardar{
-    width: 100%;
-}
-.btn-guardar .btn-success{
-    width: 80%;
-    margin-bottom: 5%;
-}
+:host { display: block; }
+.modal-dialog { max-width: 680px; }
+.btn-guardar { display: flex; justify-content: flex-end; width: 100%; margin-top: 12px; }

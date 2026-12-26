@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { AppearanceService } from '../../../core/appearance/appearance.service';
 import { SidebarComponent } from "../../../pages/components/sidebar/sidebar.component";
 import { HeaderComponent } from "../../../pages/components/header/header.component";
 import { FormsModule } from '@angular/forms';
@@ -15,6 +16,7 @@ import { TranslateModule } from '@ngx-translate/core';
   styleUrl: './configuracion.component.css'
 })
 export class ConfiguracionComponent {
+  readonly appearance = inject(AppearanceService);
   constructor(
     private router: Router
   ) {}

@@ -1,31 +1,28 @@
 {
-    "HEADER": {
-        "SEARCH_PLACEHOLDER": "Buscar préstamos...",
-        "LOGOUT": "Cerrar Sesión"
-    },
-
-    "ROLES": {
-        "ADMIN": "Administrador",
-        "GERENTE": "Gerente"
-    },
-
-    "SIDEBAR": {
-        "MAIN": "Principal",
-        "HOME": "Inicio",
-        "LOANS": "Préstamos",
-        "PAYMENTS": "Pagos",
-        "CLIENTS": "Clientes",
-        "MOVEMENTS": "Movimientos",
-        "SETTINGS": "Ajustes",
-        "CONFIGURATION": "Configuración",
-        "SEND_EMAIL": "Enviarnos un correo",
-        "NAME": "Nombre",
-        "QUERY_DETAILS": "Detalles de tu consulta",
-        "CLOSE": "Cerrar",
-        "SEND": "Enviar correo"
-    },
-
-    "LOANS": {
+  "HEADER": {
+    "SEARCH_PLACEHOLDER": "Buscar préstamos...",
+    "LOGOUT": "Cerrar Sesión"
+  },
+  "ROLES": {
+    "ADMIN": "Administrador",
+    "GERENTE": "Gerente"
+  },
+  "SIDEBAR": {
+    "MAIN": "Principal",
+    "HOME": "Inicio",
+    "LOANS": "Préstamos",
+    "PAYMENTS": "Pagos",
+    "CLIENTS": "Clientes",
+    "MOVEMENTS": "Movimientos",
+    "SETTINGS": "Ajustes",
+    "CONFIGURATION": "Configuración",
+    "SEND_EMAIL": "Enviarnos un correo",
+    "NAME": "Nombre",
+    "QUERY_DETAILS": "Detalles de tu consulta",
+    "CLOSE": "Cerrar",
+    "SEND": "Enviar correo"
+  },
+  "LOANS": {
     "TITLE": "Préstamos",
     "NEW_LOAN": "+ Nuevo Préstamo",
     "NUMBER": "Número",
@@ -45,46 +42,45 @@
     "STATUS_PENDIENTE": "Pendiente",
     "STATUS_VENCIDO": "Vencido",
     "STATUS_PAGADO": "Pagado"
-    },
-
-    "LOAN_CREATE": {
-      "TITLE": "Nuevo Préstamo",
-      "GENERAL_INFO": "Información general",
-      "VEHICLE_TYPE": "Tipo de Vehículo",
-      "SELECT_TYPE": "Seleccione un tipo",
-      "BRAND": "Marca",
-      "LINE": "Línea",
-      "MODEL": "Modelo (Año)",
-      "SELECT_YEAR": "Seleccione el año",
-      "PLATE": "Placa",
-      "CYLINDER_CAPACITY": "Cilindraje",
-      "COLOR": "Color",
-      "ENGINE_NUMBER": "Número de Motor",
-      "CHASSIS_NUMBER": "Número de Chasis",
-      "REGISTRATION_PLACE": "Sitio de Matrícula",
-      "REGISTRATION_DATE": "Fecha de Matrícula",
-      "OWNER": "Propietario",
-      "OWNER_DOCUMENT": "Número de Documento del Propietario",
-      "REQUIRED_FIELD": "Campo requerido",
-      "SEARCH_CLIENT": "Buscar Cliente",
-      "SEARCH_CLIENT_PLACEHOLDER": "Buscar por nombre o documento...",
-      "NO_CLIENTS_FOUND": "No se encontraron clientes",
-      "NEW_CLIENT": "+ Nuevo Cliente",
-      "CLIENT_REQUIRED": "Debe seleccionar un cliente",
-      "LOAN_AMOUNT": "Monto del Préstamo",
-      "INTEREST_RATE": "Tasa de Interés (%)",
-      "OBSERVATIONS": "Observaciones",
-      "OBSERVATIONS_PLACEHOLDER": "Ingrese cualquier observación relevante sobre el préstamo...",
-      "CANCEL": "Cancelar",
-      "PROCESSING": "Procesando...",
-      "REGISTER_LOAN": "Registrar Préstamo",
-      "SUCCESS_MESSAGE": "Préstamo creado exitosamente",
-      "ERROR_MESSAGE": "Error al crear el préstamo",
-      "CLIENT_SEARCH_ERROR": "Error al buscar clientes",
-      "AMOUNT_REQUIRED": "El monto es requerido",
-      "AMOUNT_MIN": "El monto debe ser mayor a 0",
-      "RATE_REQUIRED": "La tasa de interés es requerida",
-      "RATE_RANGE": "La tasa debe estar entre 0 y 100"
+  },
+  "LOAN_CREATE": {
+    "TITLE": "Nuevo Préstamo",
+    "GENERAL_INFO": "Información general",
+    "VEHICLE_TYPE": "Tipo de Vehículo",
+    "SELECT_TYPE": "Seleccione un tipo",
+    "BRAND": "Marca",
+    "LINE": "Línea",
+    "MODEL": "Modelo (Año)",
+    "SELECT_YEAR": "Seleccione el año",
+    "PLATE": "Placa",
+    "CYLINDER_CAPACITY": "Cilindraje",
+    "COLOR": "Color",
+    "ENGINE_NUMBER": "Número de Motor",
+    "CHASSIS_NUMBER": "Número de Chasis",
+    "REGISTRATION_PLACE": "Sitio de Matrícula",
+    "REGISTRATION_DATE": "Fecha de Matrícula",
+    "OWNER": "Propietario",
+    "OWNER_DOCUMENT": "Número de Documento del Propietario",
+    "REQUIRED_FIELD": "Campo requerido",
+    "SEARCH_CLIENT": "Buscar Cliente",
+    "SEARCH_CLIENT_PLACEHOLDER": "Buscar por nombre o documento...",
+    "NO_CLIENTS_FOUND": "No se encontraron clientes",
+    "NEW_CLIENT": "+ Nuevo Cliente",
+    "CLIENT_REQUIRED": "Debe seleccionar un cliente",
+    "LOAN_AMOUNT": "Monto del Préstamo",
+    "INTEREST_RATE": "Tasa de Interés (%)",
+    "OBSERVATIONS": "Observaciones",
+    "OBSERVATIONS_PLACEHOLDER": "Ingrese cualquier observación relevante sobre el préstamo...",
+    "CANCEL": "Cancelar",
+    "PROCESSING": "Procesando...",
+    "REGISTER_LOAN": "Registrar Préstamo",
+    "SUCCESS_MESSAGE": "Préstamo creado exitosamente",
+    "ERROR_MESSAGE": "Error al crear el préstamo",
+    "CLIENT_SEARCH_ERROR": "Error al buscar clientes",
+    "AMOUNT_REQUIRED": "El monto es requerido",
+    "AMOUNT_MIN": "El monto debe ser mayor a 0",
+    "RATE_REQUIRED": "La tasa de interés es requerida",
+    "RATE_RANGE": "La tasa debe estar entre 0 y 100"
   },
   "VEHICLE_TYPES": {
     "AUTOMOVIL": "Automóvil",
@@ -92,7 +88,6 @@
     "CAMIONETA": "Camioneta",
     "CAMION": "Camión"
   },
-
   "LOAN_EDIT": {
     "TITLE": "Editar Préstamo",
     "EDIT_MODE": "Modo Edición",
@@ -109,41 +104,40 @@
     "UPDATE_LOAN": "Actualizar Préstamo",
     "SUCCESS_MESSAGE": "Préstamo actualizado exitosamente",
     "ERROR_MESSAGE": "Error al actualizar el préstamo"
-    },
-
-    "LOAN_VIEW": {
-      "LOADING": "Cargando...",
-      "LOAN_NUMBER": "Préstamo",
-      "EDIT": "Editar",
-      "BACK": "Volver",
-      "LOAN_INFO": "Información del Préstamo",
-      "STATUS": "Estado",
-      "LOAN_DATE": "Fecha de Préstamo",
-      "DUE_DATE": "Fecha de Vencimiento",
-      "AMOUNT": "Monto",
-      "INTEREST_RATE": "Tasa de Interés",
-      "TOTAL_TO_PAY": "Total a Pagar",
-      "CLIENT_INFO": "Información del Cliente",
-      "NAME": "Nombre",
-      "DOCUMENT": "Documento",
-      "PHONE": "Teléfono",
-      "EMAIL": "Email",
-      "ADDRESS": "Dirección",
-      "CITY": "Ciudad",
-      "VEHICLE_INFO": "Información del Vehículo",
-      "TYPE": "Tipo",
-      "BRAND": "Marca",
-      "LINE": "Línea",
-      "MODEL": "Modelo",
-      "PLATE": "Placa",
-      "COLOR": "Color",
-      "ENGINE_NUMBER": "Número de Motor",
-      "CHASSIS_NUMBER": "Número de Chasis",
-      "CYLINDER_CAPACITY": "Cilindraje",
-      "REGISTRATION_PLACE": "Sitio de Matrícula",
-      "REGISTRATION_DATE": "Fecha de Matrícula",
-      "OBSERVATIONS": "Observaciones",
-      "ERROR_LOADING": "Error al cargar préstamo"
+  },
+  "LOAN_VIEW": {
+    "LOADING": "Cargando...",
+    "LOAN_NUMBER": "Préstamo",
+    "EDIT": "Editar",
+    "BACK": "Volver",
+    "LOAN_INFO": "Información del Préstamo",
+    "STATUS": "Estado",
+    "LOAN_DATE": "Fecha de Préstamo",
+    "DUE_DATE": "Fecha de Vencimiento",
+    "AMOUNT": "Monto",
+    "INTEREST_RATE": "Tasa de Interés",
+    "TOTAL_TO_PAY": "Total a Pagar",
+    "CLIENT_INFO": "Información del Cliente",
+    "NAME": "Nombre",
+    "DOCUMENT": "Documento",
+    "PHONE": "Teléfono",
+    "EMAIL": "Email",
+    "ADDRESS": "Dirección",
+    "CITY": "Ciudad",
+    "VEHICLE_INFO": "Información del Vehículo",
+    "TYPE": "Tipo",
+    "BRAND": "Marca",
+    "LINE": "Línea",
+    "MODEL": "Modelo",
+    "PLATE": "Placa",
+    "COLOR": "Color",
+    "ENGINE_NUMBER": "Número de Motor",
+    "CHASSIS_NUMBER": "Número de Chasis",
+    "CYLINDER_CAPACITY": "Cilindraje",
+    "REGISTRATION_PLACE": "Sitio de Matrícula",
+    "REGISTRATION_DATE": "Fecha de Matrícula",
+    "OBSERVATIONS": "Observaciones",
+    "ERROR_LOADING": "Error al cargar préstamo"
   },
   "LOAN_STATUS": {
     "ACTIVO": "Activo",
@@ -372,7 +366,6 @@
     "SUCCESS_MESSAGE": "Movimiento registrado exitosamente",
     "ERROR_MESSAGE": "Error al registrar el movimiento"
   },
-  
   "CONFIGURATION": {
     "TITLE": "Configuración",
     "MANAGE_USERS": "Administrar Usuarios",
@@ -400,7 +393,6 @@
     "ERROR_INVALID_CREDENTIALS": "Credenciales inválidas",
     "ERROR_LOGIN": "Error en el inicio de sesión"
   },
-
   "REPORT": {
     "GENERATE": "Generar Documento"
   },
@@ -422,7 +414,7 @@
     "ALL": "Todos",
     "VEHICLES": "Vehículos",
     "MACHINES": "Máquinas"
-},
+  },
   "PAYMENT_DETAIL": {
     "TITLE": "Detalle del pago",
     "PAYMENT_INFO": "Información del pago",
@@ -441,18 +433,68 @@
     "NOT_FOUND": "No se encontró este pago. Puede haber sido eliminado o el enlace no es correcto.",
     "INVALID_ID": "El identificador del pago no es válido.",
     "ERROR_LOADING": "No se pudo cargar el pago. Inténtalo de nuevo."
-},
+  },
   "PAYMENT_RECEIPT": {
     "GENERATE": "Generar comprobante",
     "GENERATING": "Generando comprobante…",
     "ERROR": "No se pudo generar el comprobante. Inténtalo de nuevo.",
     "NOT_FOUND": "No se encontró el comprobante de este pago.",
     "POPUP_BLOCKED": "Permite las ventanas emergentes para abrir el comprobante y vuelve a intentarlo."
-},
+  },
   "PAYMENT_CONTEXT": {
     "LOADING": "Cargando el préstamo seleccionado…",
     "INVALID_ID": "El identificador del préstamo no es válido. Selecciona un préstamo para continuar.",
     "NOT_FOUND": "No se encontró el préstamo seleccionado. Puedes buscar otro préstamo para registrar el pago.",
     "ERROR_LOADING": "No se pudo cargar el préstamo seleccionado. Inténtalo de nuevo o búscalo en el formulario."
-}
+  },
+  "APPEARANCE": {
+    "TITLE": "Apariencia",
+    "DESCRIPTION": "Elige el ambiente que te resulte más cómodo.",
+    "LIGHT": "Modo día",
+    "DARK": "Modo oscuro",
+    "SYSTEM": "Usar el sistema",
+    "SWITCH_LIGHT": "Activar modo día",
+    "SWITCH_DARK": "Activar modo oscuro",
+    "HEADER": "Barra principal",
+    "MENU": "Abrir o contraer el menú",
+    "CLOSE_MENU": "Cerrar menú",
+    "NAVIGATION": "Navegación principal",
+    "WORKSPACE": "Mi negocio",
+    "MANAGEMENT": "Gestión prendaria",
+    "ORDER": "Cada detalle, en su lugar.",
+    "SETTINGS_DESCRIPTION": "Un espacio de trabajo a tu medida.",
+    "MOTION": "Animaciones suaves",
+    "MOTION_DESCRIPTION": "Transiciones y detalles de movimiento. Se respeta la preferencia de movimiento reducido de tu dispositivo.",
+    "LANGUAGE": "Idioma"
+  },
+  "DESIGN": {
+    "HOME_SUBTITLE": "Préstamos, pagos y movimientos. Una mirada a tu negocio.",
+    "REGISTER_PAYMENT": "Registrar pago",
+    "HERO_TITLE": "Cada movimiento cuenta.",
+    "HERO_ACCENT": "Ten el control.",
+    "HERO_DESCRIPTION": "Tu operación, organizada en un solo lugar.",
+    "EXPLORE_LOANS": "Explorar préstamos",
+    "FLOWING_DESCRIPTION": "Monto original de los préstamos que siguen abiertos.",
+    "FLOWING_STATES": "Incluye activos, vencidos y pendientes.",
+    "AVAILABLE_DESCRIPTION": "Balance de movimientos, pagos y préstamos.",
+    "AVAILABLE_FOOTNOTE": "Disponibilidad registrada en el sistema.",
+    "LOANS_ACTION": "Consulta y administra tu cartera",
+    "CLIENTS_ACTION": "Conoce a quienes confían en ti",
+    "MOVEMENTS_ACTION": "Revisa tus entradas y salidas",
+    "FOLLOW_UP": "SEGUIMIENTO",
+    "ATTENTION_TITLE": "Préstamos que requieren atención",
+    "OVERDUE_MACHINES": "Máquinas vencidas",
+    "LOANS_SUBTITLE": "Tu cartera de vehículos y máquinas, en un solo lugar.",
+    "PAYMENTS_SUBTITLE": "Consulta cada abono y accede a sus comprobantes.",
+    "CLIENTS_SUBTITLE": "Toda la información de tus clientes, siempre a mano.",
+    "MOVEMENTS_SUBTITLE": "Sigue cada entrada y salida de tu negocio.",
+    "NEW": "Nuevo",
+    "VIEW": "Ver detalle",
+    "EDIT": "Editar",
+    "DELETE": "Eliminar",
+    "LOAN_TYPE": "¿Qué préstamo quieres registrar?",
+    "VEHICLE_LOAN": "Préstamo de vehículo",
+    "MACHINE_LOAN": "Préstamo de máquina",
+    "LOAN_TYPE_DESCRIPTION": "Elige el tipo de garantía para continuar."
+  }
 }

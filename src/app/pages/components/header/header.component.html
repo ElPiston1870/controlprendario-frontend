@@ -1,12 +1,14 @@
 ﻿<header class="cabezero">
-  <nav class="navbar border-bottom">
+  <nav class="navbar border-bottom" [attr.aria-label]="'APPEARANCE.HEADER' | translate">
     <div class="container-fluid header-layout">
       <div class="d-flex align-items-center header-brand">
-        <button type="button" class="btn list-icon me-3" (click)="toggleSidebar()" aria-label="Menú"><i class="bi bi-list"></i></button>
-        <a [routerLink]="['/home']"><img src="assets/Img/LOGO-ELPISTON.png" height="40" alt="El Pistón"></a>
+        <button type="button" class="btn list-icon" (click)="toggleSidebar()" [attr.aria-label]="'APPEARANCE.MENU' | translate"
+          aria-controls="navegacion-principal" [attr.aria-expanded]="!(sidebarService.isCollapsed$ | async)"><i class="bi bi-list" aria-hidden="true"></i></button>
+        <a class="brand" [routerLink]="['/home']"><img src="assets/Img/LOGO-PISTON.png" alt="" aria-hidden="true"><span>El Pistón<small>CONTROL PRENDARIO</small></span></a>
       </div>
       <div class="position-relative header-search" (focusout)="alSalir($event)" (keydown)="navegarResultados($event)">
         <label class="search rounded" for="buscador">
+          <i class="bi bi-search search-icon" aria-hidden="true"></i>
           <span class="visually-hidden">{{ 'SEARCH.LOAN_PLACEHOLDER' | translate }}</span>
           <input type="search" [(ngModel)]="searchTerm" (input)="onSearchInput()"
             (focus)="onSearchInput()" [placeholder]="'SEARCH.LOAN_PLACEHOLDER' | translate"
@@ -26,7 +28,7 @@
               <div>{{ prestamo.cliente?.nombres }} {{ prestamo.cliente?.apellidos }}</div>
               <small>#{{ prestamo.idPrestamo }} · {{ prestamo.cliente?.numeroDocumento }} · {{ prestamo.vehiculo.linea }}</small>
               <span class="badge ms-1" [ngClass]="prestamo.estadoPrestamo === 'PAGADO' ? 'bg-info' : prestamo.estadoPrestamo === 'ACTIVO' ? 'bg-success' : 'bg-danger'">{{ 'LOAN_STATUS.' + prestamo.estadoPrestamo | translate }}</span>
-              <small class="d-block text-success fw-semibold">{{ 'LOAN_CREATE.LOAN_AMOUNT' | translate }}: {{ prestamo.montoPrestamo | currency:'COP':'code':'1.2-2' }}</small>
+              <small class="d-block text-success fw-semibold">{{ 'LOAN_CREATE.LOAN_AMOUNT' | translate }}: {{ prestamo.montoPrestamo | currency:'COP ':'code':'1.2-2' }}</small>
             </button>
             <h6 *ngIf="searchResultsMaquinas.length" class="text-success mt-2">{{ 'SEARCH.MACHINES' | translate }}</h6>
             <button class="dropdown-item resultado-prestamo text-wrap rounded" *ngFor="let prestamo of searchResultsMaquinas"
@@ -39,6 +41,11 @@
             <small *ngIf="searchResults.length === 10 || searchResultsMaquinas.length === 10" class="d-block text-muted mt-2">{{ 'SEARCH.LIMIT' | translate }}</small>
           </ng-container>
         </div>
+      </div>
+      <div class="header-actions">
+        <span class="workspace-label"><span></span>{{ 'APPEARANCE.WORKSPACE' | translate }}</span>
+        <app-theme-toggle></app-theme-toggle>
+        <a class="profile-avatar" [routerLink]="['/configuracion']" [attr.aria-label]="'SIDEBAR.CONFIGURATION' | translate" [title]="'SIDEBAR.CONFIGURATION' | translate"><i class="bi bi-person" aria-hidden="true"></i></a>
       </div>
     </div>
   </nav>

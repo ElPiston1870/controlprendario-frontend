@@ -5,7 +5,7 @@
         <main class="cuerpo flex-1 overflow-x-hidden overflow-y-auto bg-gray-100">
             <div class="container mx-auto px-6 py-8">
                 <div class="titulo d-flex flex-wrap align-items-center justify-content-between">
-                    <h2 class="text-success">{{ 'MOVEMENTS.TITLE' | translate }}</h2>
+                    <div class="list-heading"><span class="eyebrow">EL PISTÓN / {{ 'SIDEBAR.MAIN' | translate }}</span><h2>{{ 'MOVEMENTS.TITLE' | translate }}</h2><p>{{ 'DESIGN.MOVEMENTS_SUBTITLE' | translate }}</p></div>
                     <button 
                         (click)="navigateToCreate()"
                         class="btn btn-success hover:bg-blue-600 text-white font-bold py-2 px-4 rounded">
@@ -78,9 +78,7 @@
 
                 <!-- Table -->
                 <div [attr.aria-busy]="loading" class=" shadow-md rounded-lg overflow-hidden">
-                    <app-paginacion [currentPage]="currentPage" [pageSize]="pageSize" [totalItems]="totalItems"
-                      [totalPages]="totalPages" [pages]="pages" [loading]="loading"
-                      (pageChange)="onPageChange($event)" (sizeChange)="cambiarTamano($event)"></app-paginacion>
+                    
 
                     <div class="overflow-x-auto" [hidden]="loading || !!error">
                         <table class="tabla">
